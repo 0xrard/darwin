@@ -1,0 +1,433 @@
+{
+  "version": "0.3",
+  "provider": "Virtax CLI, Boxd nested environment; not bare-metal",
+  "settings": {
+    "network": "net_YOURNETWORK",
+    "mode": "compare",
+    "population": 2,
+    "generations": 3,
+    "steps": 300,
+    "size": 45,
+    "seed": 42,
+    "workers": 2,
+    "output": "virtax-reports",
+    "confirm": true
+  },
+  "runs": [
+    {
+      "mode": "virtax",
+      "status": "completed",
+      "seed": 42,
+      "history": [
+        {
+          "generation": 1,
+          "best_cost": 1120.806255171283,
+          "evaluations": 600,
+          "candidates": [
+            {
+              "machine": "mch_2def9e6f0b63f5e595cd",
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 300,
+              "best_cost": 1120.806255171283,
+              "digest": "47c16ceecae0be92db1918d4aa5218cb701115750a89268961156dd32e90a412"
+            },
+            {
+              "machine": "mch_6085235dbba88897ade8",
+              "genome": {
+                "temperature": 0.4291088111443095,
+                "cooling": 0.9844642147629764
+              },
+              "token": "a8a7f8b7542965b3d4bfb2494c606da2",
+              "steps": 300,
+              "best_cost": 1169.5594309713954,
+              "digest": "cbbe5e6c0af0a11fd0968127aa268084ac883020263a869782cb75d85105ca84"
+            }
+          ],
+          "inheritance": {
+            "parent": "mch_2def9e6f0b63f5e595cd",
+            "replaced": "mch_6085235dbba88897ade8",
+            "child": "mch_d4c91793ebaf65b8e6e1",
+            "point": "pnt_6fad9932d803f6e79059",
+            "source": {
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 300,
+              "best_cost": 1120.806255171283,
+              "digest": "47c16ceecae0be92db1918d4aa5218cb701115750a89268961156dd32e90a412"
+            },
+            "inherited": {
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 300,
+              "best_cost": 1120.806255171283,
+              "digest": "47c16ceecae0be92db1918d4aa5218cb701115750a89268961156dd32e90a412"
+            },
+            "capture_seconds": 0.13369043599959696,
+            "restore_seconds": 1.2907190710002396,
+            "handoff_seconds": 1.4244095069998366,
+            "genome": {
+              "temperature": 5.911689726027595,
+              "cooling": 0.9785002151044533
+            }
+          }
+        },
+        {
+          "generation": 2,
+          "best_cost": 766.6212105092043,
+          "evaluations": 1200,
+          "candidates": [
+            {
+              "machine": "mch_2def9e6f0b63f5e595cd",
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 600,
+              "best_cost": 818.8096608704253,
+              "digest": "a1246a66c23ffccf2232698e4fd951e089c43b9d033cf689937504861ec234d1"
+            },
+            {
+              "machine": "mch_d4c91793ebaf65b8e6e1",
+              "genome": {
+                "temperature": 5.911689726027595,
+                "cooling": 0.9785002151044533
+              },
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 600,
+              "best_cost": 766.6212105092043,
+              "digest": "fac4fba6257a79ba8e39aecf7d2aa49441a38c9c69e19bb57ead17f99ae95149"
+            }
+          ],
+          "inheritance": {
+            "parent": "mch_d4c91793ebaf65b8e6e1",
+            "replaced": "mch_2def9e6f0b63f5e595cd",
+            "child": "mch_d1c5839b8c1080218e6a",
+            "point": "pnt_e73f674a3f401cdf7062",
+            "source": {
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 600,
+              "best_cost": 766.6212105092043,
+              "digest": "fac4fba6257a79ba8e39aecf7d2aa49441a38c9c69e19bb57ead17f99ae95149"
+            },
+            "inherited": {
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 600,
+              "best_cost": 766.6212105092043,
+              "digest": "fac4fba6257a79ba8e39aecf7d2aa49441a38c9c69e19bb57ead17f99ae95149"
+            },
+            "capture_seconds": 0.07692178100023739,
+            "restore_seconds": 1.2936278500001208,
+            "handoff_seconds": 1.3705496310003582,
+            "genome": {
+              "temperature": 11.82337945205519,
+              "cooling": 0.9805002151044533
+            }
+          }
+        },
+        {
+          "generation": 3,
+          "best_cost": 659.5200558770019,
+          "evaluations": 1800,
+          "candidates": [
+            {
+              "machine": "mch_d1c5839b8c1080218e6a",
+              "genome": {
+                "temperature": 11.82337945205519,
+                "cooling": 0.9805002151044533
+              },
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 900,
+              "best_cost": 660.5896458563077,
+              "digest": "9b89c5aa4c226b000612900628349c86fb01350f7b0852fa93404902201bd173"
+            },
+            {
+              "machine": "mch_d4c91793ebaf65b8e6e1",
+              "genome": {
+                "temperature": 5.911689726027595,
+                "cooling": 0.9785002151044533
+              },
+              "token": "00a5ea340bdacdf677d8b95e60aad72f",
+              "steps": 900,
+              "best_cost": 659.5200558770019,
+              "digest": "348df0a6ba9cd0bb1f95423a90e6d3cad4410c1e2d870c406a89b6e0e70f4f2c"
+            }
+          ]
+        }
+      ],
+      "best_cost": 659.5200558770019,
+      "evaluations": 1800,
+      "initial_evaluations": 2,
+      "seconds": 9.340319700999316,
+      "cleanup_errors": [],
+      "remaining_resources": {
+        "machines": {},
+        "disks": {},
+        "points": {}
+      },
+      "pending": null
+    },
+    {
+      "mode": "app",
+      "status": "completed",
+      "seed": 42,
+      "history": [
+        {
+          "generation": 1,
+          "best_cost": 1120.806255171283,
+          "evaluations": 600,
+          "candidates": [
+            {
+              "machine": "mch_92a1cb8145c1747512ca",
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "token": "04ac1059164b3e5c6c3f03a28d21a1ed",
+              "steps": 300,
+              "best_cost": 1120.806255171283,
+              "digest": "47c16ceecae0be92db1918d4aa5218cb701115750a89268961156dd32e90a412"
+            },
+            {
+              "machine": "mch_024ed17b678d8c3fe244",
+              "genome": {
+                "temperature": 0.4291088111443095,
+                "cooling": 0.9844642147629764
+              },
+              "token": "6522a6f5a69875dc77e7a9c112f1c8cb",
+              "steps": 300,
+              "best_cost": 1169.5594309713954,
+              "digest": "cbbe5e6c0af0a11fd0968127aa268084ac883020263a869782cb75d85105ca84"
+            }
+          ],
+          "inheritance": {
+            "parent": "mch_92a1cb8145c1747512ca",
+            "replaced": "mch_024ed17b678d8c3fe244",
+            "child": "mch_024ed17b678d8c3fe244",
+            "point": null,
+            "source": {
+              "token": "04ac1059164b3e5c6c3f03a28d21a1ed",
+              "steps": 300,
+              "best_cost": 1120.806255171283,
+              "digest": "47c16ceecae0be92db1918d4aa5218cb701115750a89268961156dd32e90a412"
+            },
+            "inherited": {
+              "token": "6522a6f5a69875dc77e7a9c112f1c8cb",
+              "steps": 300,
+              "best_cost": 1120.806255171283,
+              "digest": "47c16ceecae0be92db1918d4aa5218cb701115750a89268961156dd32e90a412"
+            },
+            "capture_seconds": 0.01923600699956296,
+            "restore_seconds": 0.03712014499978977,
+            "handoff_seconds": 0.05635615199935273,
+            "genome": {
+              "temperature": 5.911689726027595,
+              "cooling": 0.9785002151044533
+            }
+          }
+        },
+        {
+          "generation": 2,
+          "best_cost": 766.6212105092043,
+          "evaluations": 1200,
+          "candidates": [
+            {
+              "machine": "mch_92a1cb8145c1747512ca",
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "token": "04ac1059164b3e5c6c3f03a28d21a1ed",
+              "steps": 600,
+              "best_cost": 818.8096608704253,
+              "digest": "a1246a66c23ffccf2232698e4fd951e089c43b9d033cf689937504861ec234d1"
+            },
+            {
+              "machine": "mch_024ed17b678d8c3fe244",
+              "genome": {
+                "temperature": 5.911689726027595,
+                "cooling": 0.9785002151044533
+              },
+              "token": "6522a6f5a69875dc77e7a9c112f1c8cb",
+              "steps": 600,
+              "best_cost": 766.6212105092043,
+              "digest": "fac4fba6257a79ba8e39aecf7d2aa49441a38c9c69e19bb57ead17f99ae95149"
+            }
+          ],
+          "inheritance": {
+            "parent": "mch_024ed17b678d8c3fe244",
+            "replaced": "mch_92a1cb8145c1747512ca",
+            "child": "mch_92a1cb8145c1747512ca",
+            "point": null,
+            "source": {
+              "token": "6522a6f5a69875dc77e7a9c112f1c8cb",
+              "steps": 600,
+              "best_cost": 766.6212105092043,
+              "digest": "fac4fba6257a79ba8e39aecf7d2aa49441a38c9c69e19bb57ead17f99ae95149"
+            },
+            "inherited": {
+              "token": "04ac1059164b3e5c6c3f03a28d21a1ed",
+              "steps": 600,
+              "best_cost": 766.6212105092043,
+              "digest": "fac4fba6257a79ba8e39aecf7d2aa49441a38c9c69e19bb57ead17f99ae95149"
+            },
+            "capture_seconds": 0.021976150999762467,
+            "restore_seconds": 0.02651483099998586,
+            "handoff_seconds": 0.04849098199974833,
+            "genome": {
+              "temperature": 11.82337945205519,
+              "cooling": 0.9805002151044533
+            }
+          }
+        },
+        {
+          "generation": 3,
+          "best_cost": 659.5200558770019,
+          "evaluations": 1800,
+          "candidates": [
+            {
+              "machine": "mch_92a1cb8145c1747512ca",
+              "genome": {
+                "temperature": 11.82337945205519,
+                "cooling": 0.9805002151044533
+              },
+              "token": "04ac1059164b3e5c6c3f03a28d21a1ed",
+              "steps": 900,
+              "best_cost": 660.5896458563077,
+              "digest": "9b89c5aa4c226b000612900628349c86fb01350f7b0852fa93404902201bd173"
+            },
+            {
+              "machine": "mch_024ed17b678d8c3fe244",
+              "genome": {
+                "temperature": 5.911689726027595,
+                "cooling": 0.9785002151044533
+              },
+              "token": "6522a6f5a69875dc77e7a9c112f1c8cb",
+              "steps": 900,
+              "best_cost": 659.5200558770019,
+              "digest": "348df0a6ba9cd0bb1f95423a90e6d3cad4410c1e2d870c406a89b6e0e70f4f2c"
+            }
+          ]
+        }
+      ],
+      "best_cost": 659.5200558770019,
+      "evaluations": 1800,
+      "initial_evaluations": 2,
+      "seconds": 6.900519477999296,
+      "cleanup_errors": [],
+      "remaining_resources": {
+        "machines": {},
+        "disks": {},
+        "points": {}
+      },
+      "pending": null
+    },
+    {
+      "mode": "independent",
+      "status": "completed",
+      "seed": 42,
+      "history": [
+        {
+          "generation": 1,
+          "best_cost": 1120.806255171283,
+          "evaluations": 600,
+          "candidates": [
+            {
+              "machine": "mch_eeb6170429b2c7f2a80d",
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "token": "45d6f934f58ba5e0f5ac10c7d30c6a61",
+              "steps": 300,
+              "best_cost": 1120.806255171283,
+              "digest": "47c16ceecae0be92db1918d4aa5218cb701115750a89268961156dd32e90a412"
+            },
+            {
+              "machine": "mch_958d9ed6bbed8254c856",
+              "genome": {
+                "temperature": 0.4291088111443095,
+                "cooling": 0.9844642147629764
+              },
+              "token": "0f11bcea4cf29a4aeaede5abd31f6684",
+              "steps": 300,
+              "best_cost": 1169.5594309713954,
+              "digest": "cbbe5e6c0af0a11fd0968127aa268084ac883020263a869782cb75d85105ca84"
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "best_cost": 818.8096608704253,
+          "evaluations": 1200,
+          "candidates": [
+            {
+              "machine": "mch_eeb6170429b2c7f2a80d",
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "token": "45d6f934f58ba5e0f5ac10c7d30c6a61",
+              "steps": 600,
+              "best_cost": 818.8096608704253,
+              "digest": "a1246a66c23ffccf2232698e4fd951e089c43b9d033cf689937504861ec234d1"
+            },
+            {
+              "machine": "mch_958d9ed6bbed8254c856",
+              "genome": {
+                "temperature": 0.4291088111443095,
+                "cooling": 0.9844642147629764
+              },
+              "token": "0f11bcea4cf29a4aeaede5abd31f6684",
+              "steps": 600,
+              "best_cost": 866.6745280865298,
+              "digest": "3a21cdd0dc0cd20d6e9a8c6854e612877806e708d289c686d67ac69143663dae"
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "best_cost": 709.2091436678418,
+          "evaluations": 1800,
+          "candidates": [
+            {
+              "machine": "mch_eeb6170429b2c7f2a80d",
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "token": "45d6f934f58ba5e0f5ac10c7d30c6a61",
+              "steps": 900,
+              "best_cost": 709.2091436678418,
+              "digest": "8b74c6b2a71076d401a4470b2eab0f69fb7128f95c92b74de9cec534fa21d9f6"
+            },
+            {
+              "machine": "mch_958d9ed6bbed8254c856",
+              "genome": {
+                "temperature": 0.4291088111443095,
+                "cooling": 0.9844642147629764
+              },
+              "token": "0f11bcea4cf29a4aeaede5abd31f6684",
+              "steps": 900,
+              "best_cost": 824.4931418283998,
+              "digest": "9792047d23ebf11f4b112d25b141b746682d4655ff2b1c64fc9d19f2f2106cd9"
+            }
+          ]
+        }
+      ],
+      "best_cost": 709.2091436678418,
+      "evaluations": 1800,
+      "initial_evaluations": 2,
+      "seconds": 6.239557783000237,
+      "cleanup_errors": [],
+      "remaining_resources": {
+        "machines": {},
+        "disks": {},
+        "points": {}
+      },
+      "pending": null
+    }
+  ]
+}

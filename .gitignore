@@ -1,0 +1,12 @@
+.env
+.env.*
+.virtax-env
+.virtax-state/
+__pycache__/
+*.pyc
+platform-jobs/
+virtax-reports/
+state-lab-reports/
+multi-lab-reports/
+adaptive-lab-reports/
+.vercel/

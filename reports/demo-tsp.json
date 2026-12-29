@@ -1,0 +1,370 @@
+{
+  "version": "0.2",
+  "provider": "local application checkpoint; not Virtax",
+  "workload": "tsp",
+  "objective": "minimize",
+  "settings": {
+    "command": "demo",
+    "population": 4,
+    "generations": 5,
+    "steps": 200,
+    "size": 45,
+    "workers": 2,
+    "memory_budget_mb": 512,
+    "worker_mb": 128,
+    "seeds": 10,
+    "seed": 42,
+    "output": "reports",
+    "workload": "tsp",
+    "mode": "adaptive"
+  },
+  "effective_workers": 2,
+  "scheduler_policy": "estimated budget only; no hard memory enforcement",
+  "summary": {
+    "adaptive": {
+      "mean_best_cost": 716.5410344555299,
+      "mean_seconds": 0.5396798800002216
+    }
+  },
+  "comparisons": {},
+  "runs": [
+    {
+      "mode": "adaptive",
+      "seed": 42,
+      "best_cost": 716.5410344555299,
+      "evaluations": 4000,
+      "initial_evaluations": 4,
+      "branches": 4,
+      "seconds": 0.5396798800002216,
+      "history": [
+        {
+          "generation": 1,
+          "best_cost": 1179.4421519510374,
+          "evaluations": 800,
+          "genome_diversity": 0.15195199240789137,
+          "mutation_strength": 1.0,
+          "stagnant_generations": 0,
+          "candidates": [
+            {
+              "id": "c402a95ead9f482bba83ea590d5af4fd",
+              "parent": null,
+              "slot": 0,
+              "best_cost": 1276.201459061962,
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "inherited_path_steps": 200
+            },
+            {
+              "id": "6fb31142943a4274b1450381c4141ea4",
+              "parent": null,
+              "slot": 1,
+              "best_cost": 1359.8155633616811,
+              "genome": {
+                "temperature": 0.4291088111443095,
+                "cooling": 0.9844642147629764
+              },
+              "inherited_path_steps": 200
+            },
+            {
+              "id": "7b303b20da974b90a356e821a25c9d29",
+              "parent": null,
+              "slot": 2,
+              "best_cost": 1250.2602151567844,
+              "genome": {
+                "temperature": 4.94178438273364,
+                "cooling": 0.9935339897484582
+              },
+              "inherited_path_steps": 200
+            },
+            {
+              "id": "4a4a663d95c64f9d972559f28c807af6",
+              "parent": null,
+              "slot": 3,
+              "best_cost": 1179.4421519510374,
+              "genome": {
+                "temperature": 11.272312126147758,
+                "cooling": 0.9817387766525884
+              },
+              "inherited_path_steps": 200
+            }
+          ],
+          "events": [
+            {
+              "slot": 1,
+              "donor": "4a4a663d95c64f9d972559f28c807af6",
+              "replaced": "6fb31142943a4274b1450381c4141ea4",
+              "mode": "adaptive",
+              "genome": {
+                "temperature": 9.017849700918207,
+                "cooling": 0.9867387766525884
+              },
+              "child": "ad4f2dfd6d5647eeb7bbc9dc3e524ffc",
+              "point": "point-8156a525cf8540fa89d97b4edb10b4c4"
+            }
+          ]
+        },
+        {
+          "generation": 2,
+          "best_cost": 949.339132281003,
+          "evaluations": 1600,
+          "genome_diversity": 0.14013309862875073,
+          "mutation_strength": 1.0,
+          "stagnant_generations": 0,
+          "candidates": [
+            {
+              "id": "c402a95ead9f482bba83ea590d5af4fd",
+              "parent": null,
+              "slot": 0,
+              "best_cost": 994.9717151021558,
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "inherited_path_steps": 400
+            },
+            {
+              "id": "ad4f2dfd6d5647eeb7bbc9dc3e524ffc",
+              "parent": "4a4a663d95c64f9d972559f28c807af6",
+              "slot": 1,
+              "best_cost": 985.2507719854945,
+              "genome": {
+                "temperature": 9.017849700918207,
+                "cooling": 0.9867387766525884
+              },
+              "inherited_path_steps": 400
+            },
+            {
+              "id": "7b303b20da974b90a356e821a25c9d29",
+              "parent": null,
+              "slot": 2,
+              "best_cost": 949.339132281003,
+              "genome": {
+                "temperature": 4.94178438273364,
+                "cooling": 0.9935339897484582
+              },
+              "inherited_path_steps": 400
+            },
+            {
+              "id": "4a4a663d95c64f9d972559f28c807af6",
+              "parent": null,
+              "slot": 3,
+              "best_cost": 1040.0477688463495,
+              "genome": {
+                "temperature": 11.272312126147758,
+                "cooling": 0.9817387766525884
+              },
+              "inherited_path_steps": 400
+            }
+          ],
+          "events": [
+            {
+              "slot": 3,
+              "donor": "7b303b20da974b90a356e821a25c9d29",
+              "replaced": "4a4a663d95c64f9d972559f28c807af6",
+              "mode": "adaptive",
+              "genome": {
+                "temperature": 9.88356876546728,
+                "cooling": 0.9915339897484582
+              },
+              "child": "0cfd13b261054fc8b0bc947c3dc6e8e7",
+              "point": "point-40124ead76ce4ca2a333ad588d0ddb57"
+            }
+          ]
+        },
+        {
+          "generation": 3,
+          "best_cost": 892.1475721571406,
+          "evaluations": 2400,
+          "genome_diversity": 0.13139172425819326,
+          "mutation_strength": 1.0,
+          "stagnant_generations": 0,
+          "candidates": [
+            {
+              "id": "c402a95ead9f482bba83ea590d5af4fd",
+              "parent": null,
+              "slot": 0,
+              "best_cost": 896.0813411910689,
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "inherited_path_steps": 600
+            },
+            {
+              "id": "ad4f2dfd6d5647eeb7bbc9dc3e524ffc",
+              "parent": "4a4a663d95c64f9d972559f28c807af6",
+              "slot": 1,
+              "best_cost": 892.1475721571406,
+              "genome": {
+                "temperature": 9.017849700918207,
+                "cooling": 0.9867387766525884
+              },
+              "inherited_path_steps": 600
+            },
+            {
+              "id": "7b303b20da974b90a356e821a25c9d29",
+              "parent": null,
+              "slot": 2,
+              "best_cost": 903.1895248885644,
+              "genome": {
+                "temperature": 4.94178438273364,
+                "cooling": 0.9935339897484582
+              },
+              "inherited_path_steps": 600
+            },
+            {
+              "id": "0cfd13b261054fc8b0bc947c3dc6e8e7",
+              "parent": "7b303b20da974b90a356e821a25c9d29",
+              "slot": 3,
+              "best_cost": 940.202895408332,
+              "genome": {
+                "temperature": 9.88356876546728,
+                "cooling": 0.9915339897484582
+              },
+              "inherited_path_steps": 600
+            }
+          ],
+          "events": [
+            {
+              "slot": 3,
+              "donor": "ad4f2dfd6d5647eeb7bbc9dc3e524ffc",
+              "replaced": "0cfd13b261054fc8b0bc947c3dc6e8e7",
+              "mode": "adaptive",
+              "genome": {
+                "temperature": 4.5089248504591035,
+                "cooling": 0.9817387766525884
+              },
+              "child": "e699c5576b1a4de0940500d2129e759e",
+              "point": "point-835642ee9b8f4e438fd0849cb4a0854f"
+            }
+          ]
+        },
+        {
+          "generation": 4,
+          "best_cost": 784.5666308895769,
+          "evaluations": 3200,
+          "genome_diversity": 0.12284081395532166,
+          "mutation_strength": 1.0,
+          "stagnant_generations": 0,
+          "candidates": [
+            {
+              "id": "c402a95ead9f482bba83ea590d5af4fd",
+              "parent": null,
+              "slot": 0,
+              "best_cost": 784.5666308895769,
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "inherited_path_steps": 800
+            },
+            {
+              "id": "ad4f2dfd6d5647eeb7bbc9dc3e524ffc",
+              "parent": "4a4a663d95c64f9d972559f28c807af6",
+              "slot": 1,
+              "best_cost": 824.6994517878735,
+              "genome": {
+                "temperature": 9.017849700918207,
+                "cooling": 0.9867387766525884
+              },
+              "inherited_path_steps": 800
+            },
+            {
+              "id": "7b303b20da974b90a356e821a25c9d29",
+              "parent": null,
+              "slot": 2,
+              "best_cost": 786.6321327963425,
+              "genome": {
+                "temperature": 4.94178438273364,
+                "cooling": 0.9935339897484582
+              },
+              "inherited_path_steps": 800
+            },
+            {
+              "id": "e699c5576b1a4de0940500d2129e759e",
+              "parent": "ad4f2dfd6d5647eeb7bbc9dc3e524ffc",
+              "slot": 3,
+              "best_cost": 854.0583164249144,
+              "genome": {
+                "temperature": 4.5089248504591035,
+                "cooling": 0.9817387766525884
+              },
+              "inherited_path_steps": 800
+            }
+          ],
+          "events": [
+            {
+              "slot": 3,
+              "donor": "c402a95ead9f482bba83ea590d5af4fd",
+              "replaced": "e699c5576b1a4de0940500d2129e759e",
+              "mode": "adaptive",
+              "genome": {
+                "temperature": 3.694806078767247,
+                "cooling": 0.9855002151044533
+              },
+              "child": "cbda067573914be8995d413c2ac4fa10",
+              "point": "point-778fa0e5078a495ea6610f9761f46b10"
+            }
+          ]
+        },
+        {
+          "generation": 5,
+          "best_cost": 716.5410344555299,
+          "evaluations": 4000,
+          "genome_diversity": 0.11660462654077067,
+          "mutation_strength": 1.0,
+          "stagnant_generations": 0,
+          "candidates": [
+            {
+              "id": "c402a95ead9f482bba83ea590d5af4fd",
+              "parent": null,
+              "slot": 0,
+              "best_cost": 766.551534207894,
+              "genome": {
+                "temperature": 2.9558448630137977,
+                "cooling": 0.9805002151044533
+              },
+              "inherited_path_steps": 1000
+            },
+            {
+              "id": "ad4f2dfd6d5647eeb7bbc9dc3e524ffc",
+              "parent": "4a4a663d95c64f9d972559f28c807af6",
+              "slot": 1,
+              "best_cost": 716.5410344555299,
+              "genome": {
+                "temperature": 9.017849700918207,
+                "cooling": 0.9867387766525884
+              },
+              "inherited_path_steps": 1000
+            },
+            {
+              "id": "7b303b20da974b90a356e821a25c9d29",
+              "parent": null,
+              "slot": 2,
+              "best_cost": 766.2478714345754,
+              "genome": {
+                "temperature": 4.94178438273364,
+                "cooling": 0.9935339897484582
+              },
+              "inherited_path_steps": 1000
+            },
+            {
+              "id": "cbda067573914be8995d413c2ac4fa10",
+              "parent": "c402a95ead9f482bba83ea590d5af4fd",
+              "slot": 3,
+              "best_cost": 729.3504946531499,
+              "genome": {
+                "temperature": 3.694806078767247,
+                "cooling": 0.9855002151044533
+              },
+              "inherited_path_steps": 1000
+            }
+          ],
+          "events": []
+        }
+      ]
+    }
+  ]
+}

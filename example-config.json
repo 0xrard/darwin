@@ -1,0 +1,11 @@
+{
+  "network": "net_YOURNETWORK",
+  "workload": "multi-tsp",
+  "mode": "cost",
+  "seeds": [42],
+  "generations": 3,
+  "steps": 300,
+  "warmup": 300,
+  "max_forks": 6,
+  "max_evaluations": 4200
+}

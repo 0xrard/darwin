@@ -1,0 +1,291 @@
+{
+  "version": "0.5",
+  "environment": "Virtax on Boxd nested environment; not bare-metal",
+  "settings": {
+    "network": "net_YOURNETWORK",
+    "seed": 42,
+    "size": 45,
+    "warmup": 300,
+    "steps": 300,
+    "generations": 1,
+    "output": "multi-lab-reports",
+    "confirm": true
+  },
+  "history": [
+    {
+      "generation": 1,
+      "parent": "mch_023f7bc232002c187e53",
+      "source": {
+        "token": "89d6d96832fdd127a0530546ceb45c89",
+        "pid": 1,
+        "rounds": 1,
+        "workers": [
+          {
+            "token": "70f1100df5942c589d88c8a9c1252f85",
+            "pid": 2,
+            "steps": 300,
+            "best_cost": 1158.733630074801,
+            "pending_count": 32,
+            "pending_digest": "5f6f6a747a6c1f1c6bd0a596421a5aae923df26a4acaf87bbcd543d43dd6babf",
+            "digest": "7fd0b604ac59599a22a86fb360259ced9780be3de7904298bc331774f98405d0"
+          },
+          {
+            "token": "aafdf80967580a233dea883c57adeaa4",
+            "pid": 3,
+            "steps": 300,
+            "best_cost": 1068.9617534577005,
+            "pending_count": 32,
+            "pending_digest": "8089421823b0ba816419bb2994be0130d97fb396bc28d2e0dba1e43ad450bc45",
+            "digest": "9bbe04c0ab0012720285c09ca93ce474cab22b1b213f3674b6291d3dfbeecef6"
+          }
+        ],
+        "best_cost": 1068.9617534577005,
+        "evaluations": 600,
+        "ledger_digest": "a00e81af815c98f1ae8d6efad25c27d20283fa235de645f711cc6e5468a80296",
+        "pending_count": 64
+      },
+      "branches": [
+        {
+          "machine": "mch_08ca82c801de04645af5",
+          "temperature": 4.0,
+          "fork_ready_seconds": 1.0909813620000932,
+          "inherited": {
+            "token": "89d6d96832fdd127a0530546ceb45c89",
+            "pid": 1,
+            "rounds": 1,
+            "workers": [
+              {
+                "token": "70f1100df5942c589d88c8a9c1252f85",
+                "pid": 2,
+                "steps": 300,
+                "best_cost": 1158.733630074801,
+                "pending_count": 32,
+                "pending_digest": "5f6f6a747a6c1f1c6bd0a596421a5aae923df26a4acaf87bbcd543d43dd6babf",
+                "digest": "7fd0b604ac59599a22a86fb360259ced9780be3de7904298bc331774f98405d0"
+              },
+              {
+                "token": "aafdf80967580a233dea883c57adeaa4",
+                "pid": 3,
+                "steps": 300,
+                "best_cost": 1068.9617534577005,
+                "pending_count": 32,
+                "pending_digest": "8089421823b0ba816419bb2994be0130d97fb396bc28d2e0dba1e43ad450bc45",
+                "digest": "9bbe04c0ab0012720285c09ca93ce474cab22b1b213f3674b6291d3dfbeecef6"
+              }
+            ],
+            "best_cost": 1068.9617534577005,
+            "evaluations": 600,
+            "ledger_digest": "a00e81af815c98f1ae8d6efad25c27d20283fa235de645f711cc6e5468a80296",
+            "pending_count": 64
+          },
+          "exact_inheritance": true,
+          "final": {
+            "token": "89d6d96832fdd127a0530546ceb45c89",
+            "pid": 1,
+            "rounds": 2,
+            "workers": [
+              {
+                "token": "70f1100df5942c589d88c8a9c1252f85",
+                "pid": 2,
+                "steps": 600,
+                "best_cost": 856.3063387368802,
+                "pending_count": 32,
+                "pending_digest": "18d58329b4d3ae44896c1b8601639d80888c98f92f2dffff050637d92db10eb2",
+                "digest": "3ca00013853770de84463a07145293b717d9f29286c3f53b6ef77d8d4475181d"
+              },
+              {
+                "token": "aafdf80967580a233dea883c57adeaa4",
+                "pid": 3,
+                "steps": 600,
+                "best_cost": 877.2130672803021,
+                "pending_count": 32,
+                "pending_digest": "397e0a05426c34808b47d68866e93316325b008731b6d0e1c400484ec29cd8cc",
+                "digest": "9ad39b22c33563c05b951844cf0915494aa8cab721e2c82576d1c8214409deda"
+              }
+            ],
+            "best_cost": 856.3063387368802,
+            "evaluations": 1200,
+            "ledger_digest": "41c54263d1c88268b8300e9ac2edbd75d8bf9534b504348da4f00198e0b138bd",
+            "pending_count": 64
+          }
+        },
+        {
+          "machine": "mch_1b49cb0969ff2531288f",
+          "temperature": 1.0,
+          "fork_ready_seconds": 1.0932447929999398,
+          "inherited": {
+            "token": "89d6d96832fdd127a0530546ceb45c89",
+            "pid": 1,
+            "rounds": 1,
+            "workers": [
+              {
+                "token": "70f1100df5942c589d88c8a9c1252f85",
+                "pid": 2,
+                "steps": 300,
+                "best_cost": 1158.733630074801,
+                "pending_count": 32,
+                "pending_digest": "5f6f6a747a6c1f1c6bd0a596421a5aae923df26a4acaf87bbcd543d43dd6babf",
+                "digest": "7fd0b604ac59599a22a86fb360259ced9780be3de7904298bc331774f98405d0"
+              },
+              {
+                "token": "aafdf80967580a233dea883c57adeaa4",
+                "pid": 3,
+                "steps": 300,
+                "best_cost": 1068.9617534577005,
+                "pending_count": 32,
+                "pending_digest": "8089421823b0ba816419bb2994be0130d97fb396bc28d2e0dba1e43ad450bc45",
+                "digest": "9bbe04c0ab0012720285c09ca93ce474cab22b1b213f3674b6291d3dfbeecef6"
+              }
+            ],
+            "best_cost": 1068.9617534577005,
+            "evaluations": 600,
+            "ledger_digest": "a00e81af815c98f1ae8d6efad25c27d20283fa235de645f711cc6e5468a80296",
+            "pending_count": 64
+          },
+          "exact_inheritance": true,
+          "final": {
+            "token": "89d6d96832fdd127a0530546ceb45c89",
+            "pid": 1,
+            "rounds": 2,
+            "workers": [
+              {
+                "token": "70f1100df5942c589d88c8a9c1252f85",
+                "pid": 2,
+                "steps": 600,
+                "best_cost": 809.5176401542883,
+                "pending_count": 32,
+                "pending_digest": "18d58329b4d3ae44896c1b8601639d80888c98f92f2dffff050637d92db10eb2",
+                "digest": "2adb668623308c500e44037bcdfd0f70f705522269b97e01e25281a127c3e873"
+              },
+              {
+                "token": "aafdf80967580a233dea883c57adeaa4",
+                "pid": 3,
+                "steps": 600,
+                "best_cost": 840.7907787140529,
+                "pending_count": 32,
+                "pending_digest": "397e0a05426c34808b47d68866e93316325b008731b6d0e1c400484ec29cd8cc",
+                "digest": "b6c398c423cabfc6380b68c3af2d433b1c91a195c10db907a795ab159b7da34b"
+              }
+            ],
+            "best_cost": 809.5176401542883,
+            "evaluations": 1200,
+            "ledger_digest": "9ce2b5b7f7ca07621d2f68bd4673301ea708726b14854d82fa69da99d7ac46c1",
+            "pending_count": 64
+          }
+        }
+      ],
+      "status": "completed",
+      "point": "pnt_330569cb10e55dff8b4a",
+      "capture_seconds": 0.15172340000026452,
+      "isolation_after_a": true,
+      "parent_unchanged": true,
+      "a_unchanged_after_b": true,
+      "strategies_diverged": true,
+      "worker_states_diverged": true,
+      "winner": "mch_1b49cb0969ff2531288f",
+      "best_cost": 809.5176401542883,
+      "total_evaluations": 1800
+    }
+  ],
+  "status": "completed",
+  "genesis": {
+    "machine": "mch_023f7bc232002c187e53",
+    "initial": {
+      "token": "89d6d96832fdd127a0530546ceb45c89",
+      "pid": 1,
+      "rounds": 0,
+      "workers": [
+        {
+          "token": "70f1100df5942c589d88c8a9c1252f85",
+          "pid": 2,
+          "steps": 0,
+          "best_cost": 2290.3081736241033,
+          "pending_count": 32,
+          "pending_digest": "be555dd56b177ff63794c25e650100e9dcac41a2ad003ba0fe8ba3cba9b56400",
+          "digest": "9a336df70801b5a1298e331322a161a65ae17bdc065bbf1c807a8170ed8d951b"
+        },
+        {
+          "token": "aafdf80967580a233dea883c57adeaa4",
+          "pid": 3,
+          "steps": 0,
+          "best_cost": 2212.117529445973,
+          "pending_count": 32,
+          "pending_digest": "e08236a2bf53001c8336dfd8205092bd5be1434eb3bbbeacdf4e543e54899868",
+          "digest": "2dc864cfaf4200fb14a370d237c81dea3d3b22d6b7566cd1761d5530cff968cd"
+        }
+      ],
+      "best_cost": 2212.117529445973,
+      "evaluations": 0,
+      "ledger_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pending_count": 64
+    },
+    "warmed": {
+      "token": "89d6d96832fdd127a0530546ceb45c89",
+      "pid": 1,
+      "rounds": 1,
+      "workers": [
+        {
+          "token": "70f1100df5942c589d88c8a9c1252f85",
+          "pid": 2,
+          "steps": 300,
+          "best_cost": 1158.733630074801,
+          "pending_count": 32,
+          "pending_digest": "5f6f6a747a6c1f1c6bd0a596421a5aae923df26a4acaf87bbcd543d43dd6babf",
+          "digest": "7fd0b604ac59599a22a86fb360259ced9780be3de7904298bc331774f98405d0"
+        },
+        {
+          "token": "aafdf80967580a233dea883c57adeaa4",
+          "pid": 3,
+          "steps": 300,
+          "best_cost": 1068.9617534577005,
+          "pending_count": 32,
+          "pending_digest": "8089421823b0ba816419bb2994be0130d97fb396bc28d2e0dba1e43ad450bc45",
+          "digest": "9bbe04c0ab0012720285c09ca93ce474cab22b1b213f3674b6291d3dfbeecef6"
+        }
+      ],
+      "best_cost": 1068.9617534577005,
+      "evaluations": 600,
+      "ledger_digest": "a00e81af815c98f1ae8d6efad25c27d20283fa235de645f711cc6e5468a80296",
+      "pending_count": 64
+    }
+  },
+  "champion": "mch_1b49cb0969ff2531288f",
+  "final": {
+    "token": "89d6d96832fdd127a0530546ceb45c89",
+    "pid": 1,
+    "rounds": 2,
+    "workers": [
+      {
+        "token": "70f1100df5942c589d88c8a9c1252f85",
+        "pid": 2,
+        "steps": 600,
+        "best_cost": 809.5176401542883,
+        "pending_count": 32,
+        "pending_digest": "18d58329b4d3ae44896c1b8601639d80888c98f92f2dffff050637d92db10eb2",
+        "digest": "2adb668623308c500e44037bcdfd0f70f705522269b97e01e25281a127c3e873"
+      },
+      {
+        "token": "aafdf80967580a233dea883c57adeaa4",
+        "pid": 3,
+        "steps": 600,
+        "best_cost": 840.7907787140529,
+        "pending_count": 32,
+        "pending_digest": "397e0a05426c34808b47d68866e93316325b008731b6d0e1c400484ec29cd8cc",
+        "digest": "b6c398c423cabfc6380b68c3af2d433b1c91a195c10db907a795ab159b7da34b"
+      }
+    ],
+    "best_cost": 809.5176401542883,
+    "evaluations": 1200,
+    "ledger_digest": "9ce2b5b7f7ca07621d2f68bd4673301ea708726b14854d82fa69da99d7ac46c1",
+    "pending_count": 64
+  },
+  "evaluations": 1800,
+  "seconds": 6.271276989999933,
+  "cleanup_errors": [],
+  "remaining_resources": {
+    "machines": {},
+    "disks": {},
+    "points": {}
+  },
+  "pending": null
+}

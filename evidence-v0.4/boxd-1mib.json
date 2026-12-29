@@ -1,0 +1,274 @@
+{
+  "version": "0.4",
+  "environment": "Virtax on Boxd nested environment; not bare-metal",
+  "settings": {
+    "network": "net_YOURNETWORK",
+    "sizes": [
+      1
+    ],
+    "seeds": [
+      42
+    ],
+    "steps": 10000,
+    "generations": 2,
+    "output": "state-lab-reports",
+    "confirm": true
+  },
+  "runs": [
+    {
+      "mode": "app",
+      "mib": 1,
+      "seed": 42,
+      "status": "completed",
+      "history": [
+        {
+          "generation": 1,
+          "fitness": 0.23830178612843156,
+          "compute_seconds": 0.04121915900032036,
+          "candidates": [
+            {
+              "machine": "mch_07d0db60b8ed86e53371",
+              "bias": 0.15,
+              "token": "b5dbf9fa07d2f4a1720237899a39e431",
+              "steps": 10000,
+              "best_cost": 0.2419608049094677,
+              "digest": "7ad206a2a3b65e3fb4116e8a4786d4f9de493741e08e864b0755f1bf0bc591d3",
+              "state_bytes": 1048576
+            },
+            {
+              "machine": "mch_e6eefd474d2af8e6fdb9",
+              "bias": 0.65,
+              "token": "1ff29408affbc5c52b85e5968e14e7f9",
+              "steps": 10000,
+              "best_cost": 0.23830178612843156,
+              "digest": "a9a420b0d78dada6b0c68f309545bf6f952810b01f9f68fc691109f854c414b4",
+              "state_bytes": 1048576
+            }
+          ],
+          "inheritance": {
+            "parent": "mch_e6eefd474d2af8e6fdb9",
+            "child": "mch_07d0db60b8ed86e53371",
+            "source": {
+              "token": "1ff29408affbc5c52b85e5968e14e7f9",
+              "steps": 10000,
+              "best_cost": 0.23830178612843156,
+              "digest": "a9a420b0d78dada6b0c68f309545bf6f952810b01f9f68fc691109f854c414b4",
+              "state_bytes": 1048576
+            },
+            "inherited": {
+              "token": "b5dbf9fa07d2f4a1720237899a39e431",
+              "steps": 10000,
+              "best_cost": 0.23830178612843156,
+              "digest": "a9a420b0d78dada6b0c68f309545bf6f952810b01f9f68fc691109f854c414b4",
+              "state_bytes": 1048576
+            },
+            "handoff_seconds": 0.05247666200011736,
+            "verify_seconds": 0.056150417999560887,
+            "operations": [],
+            "point": null,
+            "bytes_transferred": 1048576,
+            "transfer_seconds": 0.0379779779999998
+          }
+        },
+        {
+          "generation": 2,
+          "fitness": 0.2270247251726687,
+          "compute_seconds": 0.042482940999434504,
+          "candidates": [
+            {
+              "machine": "mch_07d0db60b8ed86e53371",
+              "bias": 0.45,
+              "token": "b5dbf9fa07d2f4a1720237899a39e431",
+              "steps": 20000,
+              "best_cost": 0.22834540536860004,
+              "digest": "2732820a2f2dfda2445a8f7625dca8d3eba175b4d63d2df3fc5dd224d4ca0635",
+              "state_bytes": 1048576
+            },
+            {
+              "machine": "mch_e6eefd474d2af8e6fdb9",
+              "bias": 0.65,
+              "token": "1ff29408affbc5c52b85e5968e14e7f9",
+              "steps": 20000,
+              "best_cost": 0.2270247251726687,
+              "digest": "868f1f36aa29b7471e983c8736e45839186e074e432a3fb7005a6a7e3237e831",
+              "state_bytes": 1048576
+            }
+          ]
+        }
+      ],
+      "best_cost": 0.2270247251726687,
+      "evaluations": 40000,
+      "setup_seconds": 6.56624128600015,
+      "seconds": 6.759230481000486,
+      "handoff_seconds": 0.05247666200011736,
+      "cleanup_errors": [],
+      "remaining_resources": {
+        "machines": {},
+        "disks": {},
+        "points": {}
+      },
+      "pending": null
+    },
+    {
+      "mode": "virtax",
+      "mib": 1,
+      "seed": 42,
+      "status": "completed",
+      "history": [
+        {
+          "generation": 1,
+          "fitness": 0.23830178612843156,
+          "compute_seconds": 0.050667104000240215,
+          "candidates": [
+            {
+              "machine": "mch_a6a8f51157030b9c0f9f",
+              "bias": 0.15,
+              "token": "510d79651e7fb3d7777d05453841e352",
+              "steps": 10000,
+              "best_cost": 0.2419608049094677,
+              "digest": "7ad206a2a3b65e3fb4116e8a4786d4f9de493741e08e864b0755f1bf0bc591d3",
+              "state_bytes": 1048576
+            },
+            {
+              "machine": "mch_55a4003b280eb33b8eff",
+              "bias": 0.65,
+              "token": "51e63271ce31c10aa047632c5b9aae5e",
+              "steps": 10000,
+              "best_cost": 0.23830178612843156,
+              "digest": "a9a420b0d78dada6b0c68f309545bf6f952810b01f9f68fc691109f854c414b4",
+              "state_bytes": 1048576
+            }
+          ],
+          "inheritance": {
+            "parent": "mch_55a4003b280eb33b8eff",
+            "child": "mch_8450aaaf938c889889fa",
+            "source": {
+              "token": "51e63271ce31c10aa047632c5b9aae5e",
+              "steps": 10000,
+              "best_cost": 0.23830178612843156,
+              "digest": "a9a420b0d78dada6b0c68f309545bf6f952810b01f9f68fc691109f854c414b4",
+              "state_bytes": 1048576
+            },
+            "inherited": {
+              "token": "51e63271ce31c10aa047632c5b9aae5e",
+              "steps": 10000,
+              "best_cost": 0.23830178612843156,
+              "digest": "a9a420b0d78dada6b0c68f309545bf6f952810b01f9f68fc691109f854c414b4",
+              "state_bytes": 1048576
+            },
+            "handoff_seconds": 1.4371593400001075,
+            "verify_seconds": 0.0815991950003081,
+            "operations": [
+              {
+                "op": "machine capture",
+                "seconds": 0.00572130099953938,
+                "exit": 0
+              },
+              {
+                "op": "point wait",
+                "seconds": 0.1508117109997329,
+                "exit": 0
+              },
+              {
+                "op": "machine stop",
+                "seconds": 0.15556367000044702,
+                "exit": 0
+              },
+              {
+                "op": "machine remove",
+                "seconds": 0.005370382000364771,
+                "exit": 0
+              },
+              {
+                "op": "disk remove",
+                "seconds": 0.006715933999657864,
+                "exit": 0
+              },
+              {
+                "op": "disk copy",
+                "seconds": 0.007749766999950225,
+                "exit": 0
+              },
+              {
+                "op": "disk wait",
+                "seconds": 0.0038986130002740538,
+                "exit": 0
+              },
+              {
+                "op": "machine create",
+                "seconds": 0.005313304000083008,
+                "exit": 0
+              }
+            ],
+            "point": "pnt_a8ff2c72668e8d727112",
+            "capture_seconds": 0.1589620480008307,
+            "retire_seconds": 0.1697220140003992,
+            "fork_ready_seconds": 1.1084564200000386
+          }
+        },
+        {
+          "generation": 2,
+          "fitness": 0.2270247251726687,
+          "compute_seconds": 0.0817810130001817,
+          "candidates": [
+            {
+              "machine": "mch_8450aaaf938c889889fa",
+              "bias": 0.45,
+              "token": "51e63271ce31c10aa047632c5b9aae5e",
+              "steps": 20000,
+              "best_cost": 0.22834540536860004,
+              "digest": "2732820a2f2dfda2445a8f7625dca8d3eba175b4d63d2df3fc5dd224d4ca0635",
+              "state_bytes": 1048576
+            },
+            {
+              "machine": "mch_55a4003b280eb33b8eff",
+              "bias": 0.65,
+              "token": "51e63271ce31c10aa047632c5b9aae5e",
+              "steps": 20000,
+              "best_cost": 0.2270247251726687,
+              "digest": "868f1f36aa29b7471e983c8736e45839186e074e432a3fb7005a6a7e3237e831",
+              "state_bytes": 1048576
+            }
+          ]
+        }
+      ],
+      "best_cost": 0.2270247251726687,
+      "evaluations": 40000,
+      "setup_seconds": 6.376560433000122,
+      "seconds": 8.036946532000002,
+      "handoff_seconds": 1.4371593400001075,
+      "cleanup_errors": [],
+      "remaining_resources": {
+        "machines": {},
+        "disks": {},
+        "points": {}
+      },
+      "pending": null
+    }
+  ],
+  "pairs": [
+    {
+      "mib": 1,
+      "seed": 42,
+      "mode_order": [
+        "app",
+        "virtax"
+      ],
+      "state_equivalent": true,
+      "virtax_handoff": 1.4371593400001075,
+      "app_handoff": 0.05247666200011736,
+      "virtax_total": 8.036946532000002,
+      "app_total": 6.759230481000486
+    }
+  ],
+  "summary": [
+    {
+      "mib": 1,
+      "n": 1,
+      "median_virtax_handoff": 1.4371593400001075,
+      "median_app_handoff": 0.05247666200011736,
+      "median_virtax_total": 8.036946532000002,
+      "median_app_total": 6.759230481000486
+    }
+  ]
+}
