@@ -5,7 +5,8 @@ from urllib.parse import urlsplit
 from platform_runtime import Store, ROOT, read
 from platform_sdk import Experiment, WORKLOADS
 
-EVIDENCE={p.parent.name+'/'+p.name:p for p in ROOT.glob('evidence-v*/*.json')}
+PROJECT_ROOT=ROOT.parent
+EVIDENCE={'evidence-'+p.parent.name+'/'+p.name:p for p in PROJECT_ROOT.glob('evidence/v*/*.json')}
 
 def handler(store,token,network):
     class H(BaseHTTPRequestHandler):
@@ -17,7 +18,7 @@ def handler(store,token,network):
         def route(self):
             path=urlsplit(self.path).path; parts=path.strip('/').split('/')
             if self.command=='GET' and path in ('/','/index.html'):
-                raw=(ROOT/'web'/'index.html').read_bytes()
+                raw=(PROJECT_ROOT/'web'/'index.html').read_bytes()
                 self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(raw))); self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.send_header('Referrer-Policy','no-referrer'); self.send_header('X-Frame-Options','DENY'); self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"); self.end_headers(); self.wfile.write(raw); return
             if not self.authorized(): return self.reply(401,{'error':'authorization required'})
             try:
