@@ -85,6 +85,9 @@ class Store:
                 raise StoreDataError('invalid resource journal')
             rows.append(row)
         return rows
+    def reconcile(self,j=None,include_clean=False):
+        from reconcile import reconcile_job, reconcile_store
+        return reconcile_store(self,include_clean=include_clean) if j is None else reconcile_job(self,j)
 
 def worker(p,lock_fd):
     # Keep lock fd open throughout worker lifetime and inherited by engine child.
