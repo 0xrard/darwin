@@ -1,5 +1,5 @@
 """Resume large cases at arm granularity; same benchmark arm and ordering."""
-import json, random, sys
+import json, random
 from pathlib import Path
 from research.cross_service import arm, METHODS
 
