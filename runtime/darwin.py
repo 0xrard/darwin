@@ -62,6 +62,11 @@ def paired(rows,seeds,base,target):
     return {'mean_absolute_improvement':statistics.mean(diffs),'mean_relative_improvement_pct':statistics.mean(relative) if relative else None,'relative_pairs':len(relative),'paired_bootstrap_95pct_interval_absolute':[boot[50],boot[1949]],'wins':sum(d>1e-9 for d in diffs),'ties':sum(abs(d)<=1e-9 for d in diffs),'losses':sum(d< -1e-9 for d in diffs),'target':target,'base':base,'definition':'improvement = base_cost - target_cost; positive means target found a lower (better) cost than base; wins/ties/losses are counted for target against base per seed'}
 
 def main():
+    import sys
+    if sys.argv[1:2]==['dynamic']:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'research'))
+        from dynamic_refined import main as dynamic_main
+        return dynamic_main(sys.argv[2:])
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('command',choices=['demo','benchmark']); p.add_argument('--population',type=int,default=4); p.add_argument('--generations',type=int,default=5); p.add_argument('--steps',type=int,default=200); p.add_argument('--cities','--size',dest='size',type=int,default=45); p.add_argument('--workers',type=int,default=2); p.add_argument('--memory-budget-mb',type=int,default=512); p.add_argument('--worker-mb',type=int,default=128); p.add_argument('--seeds',type=int,default=10); p.add_argument('--seed',type=int,default=42); p.add_argument('--output',default='reports'); p.add_argument('--workload',choices=REGISTRY,default='tsp'); p.add_argument('--mode',choices=MODES,default='adaptive'); p.add_argument('--suite',choices=('all','legacy','refined'),default='all',help='benchmark arms; legacy reproduces v0.2'); a=p.parse_args()
     if not (2<=a.population<=64 and 1<=a.generations<=100 and 1<=a.steps<=100000 and 4<=a.size<=1000 and 1<=a.workers<=64 and 1<=a.seeds<=1000 and a.seed>=0): p.error('Invalid parameter range')
     try: slots=Scheduler(a.workers,a.memory_budget_mb,a.worker_mb).slots(a.population)
