@@ -26,6 +26,8 @@ cd ..
 PYTHONPATH=research python3 -m unittest discover -s research/tests -v
 python3 research/local_entrypoint_benchmark.py --seed 42 --seeds 10 --output /tmp/development
 python3 research/local_entrypoint_benchmark.py --seed 4501 --seeds 20 --output /tmp/holdout
+# Verify memory-model fitness against real darwin.py worker subprocesses (about 5 minutes, not for CI):
+PYTHONPATH=research python3 research/subprocess_holdout.py --seed 4501 --seeds 20 --output /tmp/holdout-real
 ```
 
 The two `darwin.py` commands use actual local worker subprocesses (two requested workers). Use the original agent's exact Rastrigin dimension to reproduce its historical fitness; the attached agent report did not specify it. The research script calls the same `run` and workload implementations using a memory provider (one worker) to accelerate fitness experiments; not a process timing measurement. Development seeds 42–51 were used to revise controller responsiveness; configuration frozen before 4501–4520. Population 4, 10 generations, 150 steps, 6,000 search evaluations + 4 initial evaluations per arm. TSP size 45, Rastrigin dimension 20. 480 model runs (2 workloads × 30 seeds × 8 modes).
