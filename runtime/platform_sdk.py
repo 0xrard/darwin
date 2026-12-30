@@ -27,7 +27,7 @@ class Experiment:
     overhead_ratio: float = .5
     def __post_init__(self):
         if not isinstance(self.network,str) or not re.fullmatch(r'net_[a-zA-Z0-9]+',self.network): raise ValueError('invalid network ID')
-        if self.workload not in WORKLOADS or self.mode not in ('fixed','diversity','cost','continue-only','scheduled-skip','compare','ablation'): raise ValueError('unknown workload or mode')
+        if self.workload not in WORKLOADS or self.mode not in ('fixed','diversity','cost','continue-only','scheduled-skip','adaptive-continue','continue-first','compare','ablation','refinement'): raise ValueError('unknown workload or mode')
         if not isinstance(self.seeds,(tuple,list)) or not 1<=len(self.seeds)<=5 or any(type(x)!=int or not 0<=x<1000000 for x in self.seeds) or len(set(self.seeds))!=len(self.seeds): raise ValueError('invalid seeds')
         object.__setattr__(self,'seeds',tuple(self.seeds))
         if type(self.warmup)!=int or type(self.steps)!=int: raise ValueError('invalid step counts')

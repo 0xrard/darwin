@@ -4,7 +4,7 @@
 
 Branch running environments. Evolve execution strategies. Select better outcomes.
 
-`v0.9.1` · `Powered by Virtax` · `Python 3.10+` · `Self-hosted`
+`v0.9.2` · `Powered by Virtax` · `Python 3.10+` · `Self-hosted`
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Engineering results](#engineering-results) · [Repository structure](#repository-structure) · [Troubleshooting](#troubleshooting)
 
@@ -147,7 +147,7 @@ python3 -m unittest discover -s tests -v
 python3 darwinctl.py workloads
 ```
 
-If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 29 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
+If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 33 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
 
 Set your own network ID in this shell:
 
@@ -231,7 +231,7 @@ Cancellation is cooperative at round boundaries, not an emergency stop. Let clea
 | Parameter | Default | Meaning |
 | --- | ---: | --- |
 | Workload | multi-tsp | Built-in coordinator + two-worker route optimization |
-| Mode | cost | fixed, diversity, cost, continue-only, scheduled-skip, compare, or ablation |
+| Mode | cost | fixed, diversity, cost, continue-only, scheduled-skip, adaptive-continue, continue-first, compare, ablation, or refinement |
 | Seeds | 42 | Reproducible random seeds |
 | Cities | 45 | Route problem size |
 | Warmup | 300 | Steps per worker |
@@ -305,6 +305,41 @@ python3 darwinctl.py run \
 
 Start with one seed, then repeat with `--seeds 7 123` if budget permits. A complete one-seed run contains five policies and 6,600 counted evaluations per policy. Check equal evaluation budgets, final report status and cleanup before comparing. The public replay remains unchanged; the new policy options are intended for CLI experiments.
 
+### v0.9.2 — Continue-first refinement
+
+The real Virtax v0.9.1 ablation (seed 42, five rounds, 6,600 counted evaluations per policy) challenged the previous scheduler:
+
+| Policy | Final route cost (lower is better) | Reported runtime | Forks |
+| --- | ---: | ---: | ---: |
+| Continue-only | 541.32 | 3.77 s | 0 |
+| Fixed | 574.86 | 17.93 s | 10 |
+| Diversity-aware | 575.90 | 18.22 s | 10 |
+| Scheduled-skip | 587.76 | 15.30 s | 8 |
+| Cost-aware | 587.76 | 15.36 s | 8 |
+
+Continue-only outperformed both branching strategies and the adaptive scheduler in this run. Cost-aware and scheduled-skip reached identical fitness. The run is on the existing Boxd host and a development seed; it is not a holdout. The raw report remains with the operator. These observations motivate a new experimental policy, not a claim of improved performance.
+
+- `continue-first`: observe at least two continuation rounds; probe branching after two consecutive gains below the existing threshold (2% by default), within the fork budget. Observe two continuation rounds after each probe. Reject further probes if the previous fork produced duplicate state or no gain, or if high measured overhead coincided with gain/second no better than recent continuation.
+- During low-gain periods, rank operators by observed relative improvement over the last four rounds and explore a different operator. Outside those periods retain the original reverse search. This is a heuristic, not a learned predictive model.
+- Distinct deterministic child random streams are activated only after both exact inheritance checks; the inherited 32 pending proposals per worker are retained, and new proposals use the new stream. Legacy policies retain their old RNG behavior.
+- `adaptive-continue` uses the same mutation heuristic without forking or child reseeding. This control helps separate adaptive mutation from the combined effect of branching and child RNG changes.
+- `refinement` compares continue-only, cost, adaptive-continue and continue-first. `compare` and `ablation` preserve the previous policy sets. New policies are exposed through CLI/SDK/API configuration, not the existing web experiment selector.
+
+Run a new seed not used in the reported Virtax experiments:
+
+```bash
+python3 darwinctl.py run \
+  --network "$DARWIN_NETWORK" \
+  --mode refinement --seeds 101 \
+  --generations 8 --steps 300 \
+  --max-forks 16 --max-evaluations 10200 \
+  --confirm
+```
+
+Use the same store as earlier if applicable (pass `--store /path/to/platform-jobs` before `run`). This is real paid infrastructure work: four policies, eight rounds, 10,200 evaluations per policy, 40,800 total if all complete. Check capacity, costs, completed rounds, equal evaluation counts, inheritance, isolation and cleanup. If budget permits, repeat with seed 202 without adjusting policy parameters. If parameters change after inspecting a seed, it is no longer a holdout.
+
+The new policy passed local process and synthetic orchestration tests; real Virtax performance is unverified. The older local TSP/Rastrigin optimizer is unchanged. No performance superiority or general workload support is claimed.
+
 ## Repository structure
 
 ```text
@@ -316,6 +351,7 @@ darwin/
 │   ├── platform_sdk.py       # Typed experiment configuration
 │   ├── adaptive_lab.py       # Adaptive scheduling and experiment engine
 │   ├── adaptive_guest.py     # Multi-process guest workload
+│   ├── intelligence.py       # Experimental continue-first policy
 │   ├── virtax_run.py         # Virtax resource orchestration
 │   ├── multi_*.py            # Multi-process experiments
 │   ├── state_*.py            # State scaling experiments

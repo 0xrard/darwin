@@ -40,7 +40,10 @@ def worker(conn, seed, index, n):
             msg = conn.recv()
             if msg[0] == 'stop': break
             if msg[0] == 'advance':
-                _, count, temperature, operator = msg
+                _, count, temperature, operator, stream_seed = msg
+                if stream_seed is not None:
+                    # Existing queued proposals survive; only future draws diverge.
+                    rng.seed(stream_seed * 2 + index)
                 for _ in range(count):
                     a,b,u=pending.popleft(); pending.append(proposal())
                     if operator == 'reverse':
@@ -80,11 +83,14 @@ class Coordinator:
                     ledger_digest=digest(self.ledger),
                     pending_count=sum(w['pending_count'] for w in rows))
     def state(self): return self.summary(self.request(('state',)))
-    def advance(self, steps, temp, operator="reverse"):
+    def advance(self, steps, temp, operator="reverse", stream_seed=None):
         if type(steps) is not int or not 1<=steps<=10000 or not isinstance(temp,(int,float)) or not math.isfinite(temp) or not .01<=temp<=100: raise ValueError('invalid work parameters')
         if operator not in ('reverse','swap','relocate'): raise ValueError('invalid operator')
-        rows=self.request(('advance',steps,temp,operator)); self.rounds+=1
-        self.ledger.append([steps,temp,operator,[w['digest'] for w in rows]])
+        if stream_seed is not None and (type(stream_seed) is not int or not 0 <= stream_seed < 2**63): raise ValueError('invalid stream seed')
+        rows=self.request(('advance',steps,temp,operator,stream_seed)); self.rounds+=1
+        entry=[steps,temp,operator,[w['digest'] for w in rows]]
+        if stream_seed is not None: entry.append(stream_seed)
+        self.ledger.append(entry)
         return self.summary(rows)
     def close(self):
         for c in self.links:
@@ -110,7 +116,7 @@ def serve(seed, n, host='0.0.0.0', port=8080):
             try:
                 n=int(self.headers.get('Content-Length','0'))
                 if not 0<n<=4096: raise ValueError('invalid body size')
-                data=json.loads(self.rfile.read(n)); self.reply(lab.advance(data['steps'],data['temperature'],data.get('operator','reverse')))
+                data=json.loads(self.rfile.read(n)); self.reply(lab.advance(data['steps'],data['temperature'],data.get('operator','reverse'),data.get('stream_seed')))
             except (KeyError,ValueError,TypeError): self.send_error(400)
     try:
         with HTTPServer((host,port),Handler) as server: server.serve_forever()
