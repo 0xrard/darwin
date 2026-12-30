@@ -7,6 +7,8 @@ PLATFORM_VERSION = "0.9.3-rc1"
 
 WORKLOADS = {'multi-tsp': {'title':'Multi-process route optimization','workers':2,'processes':3,'engine':'adaptive_lab.py','provider':'Virtax','memory_mib_per_vm':1024,'max_active_vms':3,'operators':['reverse','swap','relocate']}, 'queue-recovery': {'title':'Queue recovery counterfactual (experimental)','engine':'queue_virtax.py','provider':'Virtax','memory_mib_per_vm':1024,'max_active_vms':2,'policies':['fifo','deadline','shortest']}}
 
+WORKLOADS['placement-recovery'] = {'title':'Shard placement checkpoint comparison (experimental)','engine':'placement_compare.py','provider':'Virtax','memory_mib_per_vm':1024,'max_active_vms':2,'policies':[.15,.65,1.]}
+
 class GuestContract(Protocol):
     """Host-side adapter contract. Guest state is read, not serialized to restore."""
     def state(self) -> dict: ...
@@ -32,6 +34,8 @@ class Experiment:
         if self.workload not in WORKLOADS: raise ValueError('unknown workload')
         if self.workload=='queue-recovery':
             if self.mode not in ('queue-compare','queue-reuse-compare'): raise ValueError('queue-recovery requires queue comparison mode')
+        elif self.workload=='placement-recovery':
+            if self.mode!='placement-compare': raise ValueError('placement-recovery requires placement-compare')
         elif self.mode not in ('fixed','diversity','cost','continue-only','scheduled-skip','adaptive-continue','continue-first','compare','ablation','refinement'): raise ValueError('unknown workload or mode')
         if not isinstance(self.seeds,(tuple,list)) or not 1<=len(self.seeds)<=5 or any(type(x)!=int or not 0<=x<1000000 for x in self.seeds) or len(set(self.seeds))!=len(self.seeds): raise ValueError('invalid seeds')
         object.__setattr__(self,'seeds',tuple(self.seeds))
@@ -42,9 +46,12 @@ class Experiment:
         for name,hi in [('max_seconds',3600),('gain_threshold',1),('overhead_ratio',1)]:
             v=getattr(self,name)
             if type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=hi: raise ValueError('invalid '+name)
+        if self.workload=='placement-recovery' and not (4<=self.size<=64 and 1<=self.warmup<=2000 and 1<=self.steps<=20 and self.generations==1 and self.max_forks>=3 and self.max_evaluations>=8*self.warmup+12*self.steps and self.max_seconds==0): raise ValueError('invalid placement comparison limits or budget')
         if self.workload=='queue-recovery' and self.mode=='queue-reuse-compare' and self.max_evaluations<7*self.warmup+9*self.steps: raise ValueError('reused comparison requires total per-seed tick budget')
         if self.workload=='queue-recovery' and (self.generations!=1 or self.steps<3 or self.max_forks<3 or self.max_evaluations<3*(self.warmup+self.steps) or self.max_seconds!=0): raise ValueError('queue requires one generation, three forks, sufficient tick budget, and no soft time limit')
     def command(self, output, cancel_file):
+        if self.workload=='placement-recovery':
+            return ['--network',self.network,'--seeds',*map(str,self.seeds),'--size',str(self.size),'--warmup',str(self.warmup),'--steps',str(self.steps),'--output',str(output),'--cancel-file',str(cancel_file),'--confirm']
         if self.workload=='queue-recovery':
             return ['--network',self.network,'--seeds',*map(str,self.seeds),'--warmup',str(self.warmup),'--steps',str(self.steps),'--output',str(output),'--cancel-file',str(cancel_file),'--confirm',*(['--include-reused'] if self.mode=='queue-reuse-compare' else [])]
         a=['--network',self.network,'--mode',self.mode,'--seeds',*map(str,self.seeds)]

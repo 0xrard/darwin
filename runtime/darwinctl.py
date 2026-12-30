@@ -7,7 +7,7 @@ from platform_api import serve
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--store',default=str(ROOT/'platform-jobs')); sub=p.add_subparsers(dest='action',required=True)
-    r=sub.add_parser('run'); r.add_argument('--network'); r.add_argument('--config',type=Path); r.add_argument('--workload',choices=WORKLOADS); r.add_argument('--warmup',type=int); r.add_argument('--mode',choices=['fixed','diversity','cost','continue-only','scheduled-skip','adaptive-continue','continue-first','compare','ablation','refinement','queue-compare','queue-reuse-compare']); r.add_argument('--generations',type=int); r.add_argument('--steps',type=int); r.add_argument('--seeds',nargs='+',type=int); r.add_argument('--max-forks',type=int); r.add_argument('--max-evaluations',type=int); r.add_argument('--confirm',action='store_true'); r.add_argument('--detach',action='store_true')
+    r=sub.add_parser('run'); r.add_argument('--network'); r.add_argument('--config',type=Path); r.add_argument('--workload',choices=WORKLOADS); r.add_argument('--warmup',type=int); r.add_argument('--size',type=int); r.add_argument('--mode',choices=['fixed','diversity','cost','continue-only','scheduled-skip','adaptive-continue','continue-first','compare','ablation','refinement','queue-compare','queue-reuse-compare','placement-compare']); r.add_argument('--generations',type=int); r.add_argument('--steps',type=int); r.add_argument('--seeds',nargs='+',type=int); r.add_argument('--max-forks',type=int); r.add_argument('--max-evaluations',type=int); r.add_argument('--confirm',action='store_true'); r.add_argument('--detach',action='store_true')
     for cmd in ('status','report','cancel','resources'): sub.add_parser(cmd).add_argument('job')
     rec=sub.add_parser('reconcile',help='read-only reconciliation plan for journals and pending resources (never deletes or calls vx)')
     rec.add_argument('job',nargs='?'); rec.add_argument('--all',action='store_true',help='include clean completed jobs when scanning the whole store')
@@ -17,7 +17,7 @@ def main():
         if a.action=='run':
             if not a.confirm: raise ValueError('--confirm required')
             cfg=json.loads(a.config.read_text()) if a.config else {}
-            for k in ('network','workload','warmup','mode','generations','steps','seeds','max_forks','max_evaluations'):
+            for k in ('network','workload','warmup','size','mode','generations','steps','seeds','max_forks','max_evaluations'):
                 if getattr(a,k) is not None: cfg[k]=getattr(a,k)
             j=store.start(Experiment(**cfg)); print(j,flush=True)
             if a.detach: return 0

@@ -10,3 +10,4 @@ select = ["E9", "F"]
 # workload.py / queue_lab.py before sending to the VM, so names resolve at runtime.
 "runtime/guest.py" = ["F821"]
 "runtime/queue_guest.py" = ["F821"]
+"runtime/placement_compare_guest.py" = ["F821"]
