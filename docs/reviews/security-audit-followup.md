@@ -13,7 +13,7 @@ Scope: independent review of the RC1 platform runtime, followed by local fixes o
 
 ## Safe recovery policy
 
-Do not delete machines, disks, or Points solely because they begin with darwin04-. A timed-out cloud create may still complete. Existing interrupted or cleanup_required jobs must block new experiments. Retain the job folder and journals, inspect them with darwinctl.py resources JOB_ID and compare exact IDs and pending operation names with the corresponding vx machine/disk/point lists on the intended cluster. Verify ownership and dependencies before any manual removal. Do not mark a job resolved merely because a resource is temporarily absent from a listing. An automated read-only reconciliation plan and explicit, confirmed reconciliation remain future work. Never remove historical or unrelated resources.
+Do not delete machines, disks, or Points solely because they begin with darwin04-. A timed-out cloud create may still complete. Existing interrupted or cleanup_required jobs must block new experiments. Retain the job folder and journals, inspect them with `darwinctl.py reconcile [JOB_ID]` (strictly read-only: never modifies store files or invokes `vx`) and `darwinctl.py resources JOB_ID`, and compare exact IDs and pending operation names with the corresponding `vx machine/disk/point` lists on the intended cluster. Verify ownership and dependencies before any manual removal. Do not mark a job resolved merely because a resource is temporarily absent from a listing. Explicit, confirmed active reconciliation remains future work. Never remove historical or unrelated resources.
 
 ## Verification
 
@@ -28,8 +28,8 @@ No new VM, Boxd credits, or benchmark performance claims. Durable writes add I/O
 
 ## Remaining audit items
 
-- Real Virtax mid-create/restore/cleanup failure and host interruption tests, plus ownership-aware reconciliation.
+- Real Virtax mid-create/restore/cleanup failure and host interruption tests, plus explicit confirmed active reconciliation (read-only `darwinctl.py reconcile` planning is now implemented locally).
 - Guest HTTP remains unauthenticated on the trusted private network. Not intended for hostile multi-tenant use. Loopback bearer/Host/Origin checks are useful boundaries, not a guarantee against every attack.
 - The evidence allowlist is constructed at import; restart the server after adding evidence. Deliberately retain this behavior for now.
-- Incremental formatting, lint/type checking and CI validation are separate tasks. Do not reformat the entire runtime in the same security patch.
-- No license selected by the owner; public visibility does not itself grant an open-source license. No mandatory third-party Python packages for runtime and unit tests. Optional browser checks need separate tooling.
+- Incremental formatting and type checking are separate tasks (correctness lint via `ruff.toml` is enabled in CI). Do not reformat the entire runtime in a security patch.
+- Repository license: Apache-2.0 (`LICENSE`, Copyright 2026 0xrard). No mandatory third-party Python packages for runtime and unit tests. Optional browser checks need separate tooling.

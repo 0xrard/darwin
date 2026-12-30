@@ -4,7 +4,7 @@
 
 Branch running environments. Evolve execution strategies. Select better outcomes.
 
-`v0.9.3-rc1` · `Powered by Virtax` · `Python 3.10+` · `Self-hosted`
+`v0.9.3-rc1` · `Powered by Virtax` · `Python 3.10+` · `Self-hosted` · `Apache-2.0`
 
 [Public replay](https://darwin-silk.vercel.app/) · [Release candidate notes](docs/reviews/release-v0.9.3-rc1.md) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Engineering results](#engineering-results) · [Repository structure](#repository-structure) · [Troubleshooting](#troubleshooting)
 
@@ -398,6 +398,7 @@ Historical release notes refer to earlier folder layouts. Use this README for cu
 | `darwinctl.py history` | List persisted jobs |
 | `darwinctl.py status JOB_ID` | Inspect status and completed rounds |
 | `darwinctl.py resources JOB_ID` | Inspect resource journals |
+| `darwinctl.py reconcile [JOB_ID]` | Read-only reconciliation plan for unresolved jobs, journals, and pending resources (never deletes or calls `vx`) |
 | `darwinctl.py report JOB_ID` | Read a partial or final report |
 | `darwinctl.py cancel JOB_ID` | Request cooperative cancellation |
 | `darwinctl.py serve --network NET_ID` | Serve the local UI/API |
@@ -462,5 +463,9 @@ Keep the job store and journals until cleanup is verified. An unresolved job blo
 - Runtime time limits are soft, cancellation is cooperative, and there is no financial spending cap.
 - Automatic cleanup is attempted for run-owned resources; failures can require operator reconciliation.
 - Live browser execution on a fresh, independently configured host remains to be validated. Public replay and the real runtime are deliberately separate.
+
+## License
+
+Copyright 2026 0xrard. Licensed under the [Apache License, Version 2.0](LICENSE).
 
 Built for the [Virtax Holiday Hackathon](https://virtax.dev/hackathon/). The project prioritizes reproducible infrastructure experiments, transparent evidence and explicit resource ownership.
