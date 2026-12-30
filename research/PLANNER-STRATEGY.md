@@ -1,0 +1,3 @@
+# Provisional research strategy after v4.1
+
+Use calibrated static cost-based selection with the v4.1 empirical memory guard as the provisional candidate, not a validated production default. Isolation is a hard eligibility condition; PSS is advisory, not enforcement. Keep replay, application checkpoint and branching available. Adaptive selection/replanning remain experimental: v4/v4.1 did not pass timing gates, and v4.1 did not switch on its holdout. Keep all previous negative results and unresolved capabilities for independent agent review. No further synthetic planner tuning required before the cross-service study. Do not apply the synthetic host model to the new workload or Virtax without calibration. No final validation or Boxd use.
