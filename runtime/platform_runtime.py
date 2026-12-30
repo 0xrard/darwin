@@ -1,7 +1,7 @@
 """Persistent single-job launcher. Linux host; no fake Virtax fallback."""
 import fcntl, json, os, re, subprocess, sys, time, uuid
 from pathlib import Path
-from platform_sdk import Experiment
+from platform_sdk import Experiment, WORKLOADS
 ROOT=Path(__file__).resolve().parent
 
 def read(path, default=None):
@@ -9,14 +9,19 @@ def read(path, default=None):
     except FileNotFoundError: return default
 
 def write(path,obj):
-    tmp=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp'); tmp.write_text(json.dumps(obj,indent=2,allow_nan=False)); tmp.replace(path)
+    tmp=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
+    try:
+        with os.fdopen(os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w') as f:
+            json.dump(obj,f,indent=2,allow_nan=False)
+        tmp.replace(path)
+    finally: tmp.unlink(missing_ok=True)
 
 class Store:
-    def __init__(self,root): self.root=Path(root).resolve(); self.root.mkdir(parents=True,exist_ok=True)
+    def __init__(self,root): self.root=Path(root).resolve(); self.root.mkdir(parents=True,exist_ok=True,mode=0o700)
     def folder(self,j):
         if not re.fullmatch(r'job-[0-9a-f]{12}',j): raise KeyError('unknown job')
         p=self.root/j
-        if not p.is_dir(): raise KeyError('unknown job')
+        if p.is_symlink() or not p.is_dir(): raise KeyError('unknown job')
         return p
     def start(self,cfg):
         if not isinstance(cfg,Experiment): raise TypeError('Experiment required')
@@ -27,7 +32,7 @@ class Store:
             # Prevent new resource creation if previous job ended without verified cleanup.
             for old in self.list():
                 if old['status'] in ('running','interrupted','cleanup_required','queued'): raise RuntimeError('unresolved prior job: '+old['id'])
-            j='job-'+uuid.uuid4().hex[:12]; p=self.root/j; p.mkdir()
+            j='job-'+uuid.uuid4().hex[:12]; p=self.root/j; p.mkdir(mode=0o700)
             write(p/'job.json',dict(id=j,status='queued',created=time.time(),config=cfg.to_dict()))
             with (p/'runner.log').open('ab') as log:
                 try: subprocess.Popen([sys.executable,str(ROOT/'platform_runtime.py'),str(p),str(lock.fileno())],pass_fds=(lock.fileno(),),stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
@@ -64,7 +69,7 @@ def worker(p,lock_fd):
     m=read(p/'job.json'); cfg=Experiment(**m['config']); m.update(status='running',started=time.time()); write(p/'job.json',m)
     try:
         if (p/'cancel').exists(): m['status']='cancelled'; return
-        cmd=[sys.executable,'-u',str(ROOT/'adaptive_lab.py'),*cfg.command(p/'engine',p/'cancel')]
+        cmd=[sys.executable,'-u',str(ROOT/WORKLOADS[cfg.workload]['engine']),*cfg.command(p/'engine',p/'cancel')]
         with (p/'engine.log').open('ab') as log:
             code=subprocess.call(cmd,stdout=log,stderr=subprocess.STDOUT,cwd=ROOT,pass_fds=(lock_fd,))
         m['exit_code']=code
@@ -77,4 +82,6 @@ def worker(p,lock_fd):
         else: m['status']='interrupted'
     except Exception as e: m.update(status='interrupted',error=str(e))
     finally: m['finished']=time.time(); write(p/'job.json',m)
-if __name__=='__main__': worker(Path(sys.argv[1]),int(sys.argv[2]))
+if __name__=='__main__':
+    os.umask(0o077)
+    worker(Path(sys.argv[1]),int(sys.argv[2]))

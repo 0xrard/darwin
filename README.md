@@ -4,9 +4,13 @@
 
 Branch running environments. Evolve execution strategies. Select better outcomes.
 
-`v0.9.2` · `Powered by Virtax` · `Python 3.10+` · `Self-hosted`
+`v0.9.3-rc1` · `Powered by Virtax` · `Python 3.10+` · `Self-hosted`
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [Engineering results](#engineering-results) · [Repository structure](#repository-structure) · [Troubleshooting](#troubleshooting)
+[Public replay](https://darwin-silk.vercel.app/) · [Release candidate notes](docs/reviews/release-v0.9.3-rc1.md) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Engineering results](#engineering-results) · [Repository structure](#repository-structure) · [Troubleshooting](#troubleshooting)
+
+## Release candidate status
+
+The existing Virtax multi-process TSP runtime remains unchanged. This candidate adds an experimental CLI-only queue-recovery comparison and host API/job-store hardening. The queue workload compares three dispatch policies from equivalent initial states using replay and Virtax Points. Local tests have passed; real Virtax queue execution and its timing are not yet verified. See the [release candidate notes and reproduction command](docs/reviews/release-v0.9.3-rc1.md). The public static replay is unchanged.
 
 ## What is DARWIN?
 
@@ -147,7 +151,7 @@ python3 -m unittest discover -s tests -v
 python3 darwinctl.py workloads
 ```
 
-If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 33 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
+If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 44 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
 
 Set your own network ID in this shell:
 
@@ -230,7 +234,7 @@ Cancellation is cooperative at round boundaries, not an emergency stop. Let clea
 
 | Parameter | Default | Meaning |
 | --- | ---: | --- |
-| Workload | multi-tsp | Built-in coordinator + two-worker route optimization |
+| Workload | multi-tsp | Built-in coordinator + two-worker route optimization; experimental queue-recovery via CLI (see candidate notes) |
 | Mode | cost | fixed, diversity, cost, continue-only, scheduled-skip, adaptive-continue, continue-first, compare, ablation, or refinement |
 | Seeds | 42 | Reproducible random seeds |
 | Cities | 45 | Route problem size |
