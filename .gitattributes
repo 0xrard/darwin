@@ -1,0 +1,3 @@
+# Built HTML bundles embed historical JSON evidence; exclude generated output from language statistics.
+public/index.html linguist-generated=true
+web/index.html linguist-generated=true
