@@ -1,9 +1,9 @@
-import http.client, json, os, tempfile, threading, unittest, fcntl
+import http.client, tempfile, threading, unittest
 from pathlib import Path
 from http.server import ThreadingHTTPServer
 from unittest.mock import patch
 from platform_api import handler, serve
-from platform_runtime import Store, write, read, worker
+from platform_runtime import Store, write, worker
 from platform_sdk import Experiment
 
 class HardeningTests(unittest.TestCase):

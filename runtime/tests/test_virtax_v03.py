@@ -1,4 +1,4 @@
-import copy, json, os, subprocess, sys, tempfile, time, unittest
+import copy, json, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
