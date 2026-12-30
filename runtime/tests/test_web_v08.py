@@ -1,5 +1,4 @@
 import json, threading, tempfile, unittest
-from pathlib import Path
 from http.server import ThreadingHTTPServer
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError

@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from platform_api import handler, serve
-from platform_runtime import ROOT, Store, StoreDataError, read, write
+from platform_runtime import ROOT, Store, StoreDataError, read
 from platform_sdk import Experiment, PLATFORM_VERSION
 from providers import LocalProvider
 from virtax_run import VX

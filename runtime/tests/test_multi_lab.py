@@ -1,6 +1,5 @@
 import copy, json, socket, subprocess, sys, time, unittest
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from urllib.request import Request, build_opener, ProxyHandler
 from urllib.error import HTTPError

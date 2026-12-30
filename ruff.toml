@@ -1,0 +1,12 @@
+# Incremental lint: correctness checks only (syntax errors and pyflakes). No formatting rules.
+target-version = "py310"
+extend-exclude = ["evidence", "docs", "public", "web"]
+
+[lint]
+select = ["E9", "F"]
+
+[lint.per-file-ignores]
+# These guest scripts are source fragments: the host concatenates them with
+# workload.py / queue_lab.py before sending to the VM, so names resolve at runtime.
+"runtime/guest.py" = ["F821"]
+"runtime/queue_guest.py" = ["F821"]

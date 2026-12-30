@@ -1,5 +1,5 @@
 """Single-process TSP workload. State lives in RAM; checkpoint endpoint only in baseline mode."""
-import hashlib, json, secrets, sys, math
+import hashlib, json, secrets, sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 def serve():

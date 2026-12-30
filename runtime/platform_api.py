@@ -2,7 +2,7 @@
 import hmac, json, secrets, time, threading, socket, re, os, tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
-from platform_runtime import Store, ROOT, read, StoreDataError
+from platform_runtime import ROOT, read, StoreDataError
 from platform_sdk import Experiment, WORKLOADS, PLATFORM_VERSION
 
 PROJECT_ROOT=ROOT.parent
