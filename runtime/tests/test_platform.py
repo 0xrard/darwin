@@ -15,6 +15,12 @@ class PlatformTests(unittest.TestCase):
         cfg=Experiment('net_test',seeds=[42,7]); self.assertEqual(cfg.seeds,(42,7)); self.assertIn('--confirm',cfg.command('out','cancel'))
         for kw in ({'steps':True},{'warmup':'5'},{'seeds':[42,42]},{'max_evaluations':100},{'mode':'bad'},{'workload':'arbitrary-code'},{'max_seconds':float('nan')}):
             with self.assertRaises(ValueError): Experiment('net_test',**kw)
+    def test_ablation_configuration(self):
+        for mode in ('continue-only','scheduled-skip','ablation'):
+            cfg=Experiment('net_test',mode=mode)
+            cmd=cfg.command('out','cancel')
+            self.assertEqual(cmd[cmd.index('--mode')+1],mode)
+
     def test_cancel_at_safe_boundary(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'cancel'; p.touch(); r={'history':[]}; vx=Model()

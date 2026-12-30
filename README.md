@@ -4,7 +4,7 @@
 
 Branch running environments. Evolve execution strategies. Select better outcomes.
 
-`v0.8.1` · `Powered by Virtax` · `Python 3.10+` · `Self-hosted`
+`v0.9.1` · `Powered by Virtax` · `Python 3.10+` · `Self-hosted`
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Engineering results](#engineering-results) · [Repository structure](#repository-structure) · [Troubleshooting](#troubleshooting)
 
@@ -147,7 +147,7 @@ python3 -m unittest discover -s tests -v
 python3 darwinctl.py workloads
 ```
 
-If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 27 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
+If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 29 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
 
 Set your own network ID in this shell:
 
@@ -210,7 +210,7 @@ In the local web app:
 5. Select **Start live experiment**.
 6. Observe the lineage and decision trace as completed rounds arrive. Inspect the final result, job history and downloadable report.
 
-Live browser integration on a fresh Virtax host still needs end-to-end verification. The CLI runtime and historical report generation have been exercised on real Boxd infrastructure; local API and replay tests are separate evidence.
+A self-hosted live browser smoke test has completed on the existing Boxd infrastructure: one generation, two verified forks, 1,800 evaluations, fitness 809.5176 and zero cleanup errors. A fresh independent host and longer browser runs remain to be validated.
 
 Never expose this development API directly to the Internet. It is loopback-only and is designed for a trusted operator using an SSH tunnel. Public replay is a separate artifact.
 
@@ -231,7 +231,7 @@ Cancellation is cooperative at round boundaries, not an emergency stop. Let clea
 | Parameter | Default | Meaning |
 | --- | ---: | --- |
 | Workload | multi-tsp | Built-in coordinator + two-worker route optimization |
-| Mode | cost | fixed, diversity, cost, or compare |
+| Mode | cost | fixed, diversity, cost, continue-only, scheduled-skip, compare, or ablation |
 | Seeds | 42 | Reproducible random seeds |
 | Cities | 45 | Route problem size |
 | Warmup | 300 | Steps per worker |
@@ -286,7 +286,24 @@ python3 darwinctl.py run \
 
 This matches the recorded five-round scheduler configuration. The three policies run sequentially; each completed policy is expected to consume 6,600 counted evaluations, excluding two initial route scores. Check the report's `pairs.equal_evaluation_budget` field (for each paired seed), completion and cleanup before comparing results. After a clean first run, repeat with `--seeds 7 123` if budget permits.
 
-Different infrastructure and measured overhead may produce different scheduling decisions, fitness or timing. Do not treat the recorded numerical results as guaranteed. The current comparison has no dedicated scheduled-skip or continue-only ablation; it cannot isolate the benefit of the adaptive decision rule from the benefit of fewer forks.
+Different infrastructure and measured overhead may produce different scheduling decisions, fitness or timing. Do not treat the recorded numerical results as guaranteed. The historical comparison alone cannot isolate the benefit of adaptive decisions from the benefit of fewer forks.
+
+### v0.9.1 — Five-policy ablation
+
+The new CLI `ablation` mode runs fixed, diversity, cost, continue-only and scheduled-skip. Existing `compare` retains the original three policies. Continue-only performs two sequential batches without branching; scheduled-skip skips every fourth generation irrespective of fitness or duplicate state, subject to the same budgets. Its schedule was selected retrospectively to match the historical five-round skip pattern, so it is a control rather than a blind holdout. Each policy uses the same seed and evaluation budget. Results must distinguish objective quality, fork counts and runtime; lower route cost is better. The new policies passed local model-based tests; real Virtax ablation measurements are pending.
+
+From `runtime/`, on your configured Virtax host, with `DARWIN_NETWORK` set to your network ID:
+
+```bash
+python3 darwinctl.py run \
+  --network "$DARWIN_NETWORK" \
+  --mode ablation --seeds 42 \
+  --generations 5 --steps 300 \
+  --max-forks 12 --max-evaluations 10000 \
+  --confirm
+```
+
+Start with one seed, then repeat with `--seeds 7 123` if budget permits. A complete one-seed run contains five policies and 6,600 counted evaluations per policy. Check equal evaluation budgets, final report status and cleanup before comparing. The public replay remains unchanged; the new policy options are intended for CLI experiments.
 
 ## Repository structure
 

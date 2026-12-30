@@ -1,7 +1,7 @@
 import copy, unittest
 from types import SimpleNamespace
 from adaptive_guest import Coordinator, digest
-from adaptive_lab import plan, strategies, duplicate, run
+from adaptive_lab import plan, strategies, duplicate, run, comparison_modes
 from multi_lab import verify_advance
 
 class Model:
@@ -54,6 +54,22 @@ class AdaptiveTests(unittest.TestCase):
             self.assertTrue(all(b['exact_inheritance'] for g in r['history'] if g['action']=='fork' for b in g['branches']))
         self.assertLess(results['cost']['forks'],results['fixed']['forks']); self.assertGreater(results['cost']['continue_rounds'],0)
         self.assertLess(results['diversity']['duplicate_rounds'],results['fixed']['duplicate_rounds'])
+    def test_ablation_modes_and_fixed_schedule(self):
+        self.assertEqual(comparison_modes('compare'),['fixed','diversity','cost'])
+        self.assertEqual(comparison_modes('ablation'),['fixed','diversity','cost','continue-only','scheduled-skip'])
+        for mode,expected in [('continue-only',['continue']*5),('scheduled-skip',['fork','fork','fork','continue','fork'])]:
+            vx=Model(); r={'history':[]}; run(vx,settings(),mode,42,r,lambda:None)
+            self.assertEqual([g['action'] for g in r['history']],expected)
+            self.assertEqual(r['evaluations'],640)
+            self.assertEqual(r['forks'],2*expected.count('fork'))
+            self.assertEqual(vx.peak,1 if mode=='continue-only' else 3)
+            self.assertEqual(len(vx.m),1); self.assertEqual(vx.p,{})
+            self.assertTrue(all(b['exact_inheritance'] for g in r['history'] if g['action']=='fork' for b in g['branches']))
+        for g in range(1,11):
+            history=[{'action':'fork','duplicate_worker_state':True,'relative_gain':0,'fork_overhead_ratio':1} for _ in range(g-1)]
+            self.assertEqual(plan('scheduled-skip',history,0,20,.02,.5)[0],'continue' if g%4==0 else 'fork')
+        self.assertEqual(plan('scheduled-skip',[],2,3,.02,.5)[0],'continue')
+
     def test_hard_evaluation_and_fork_caps(self):
         vx=Model(); r={'history':[]}; run(vx,settings(max_forks=1,max_evaluations=280),'cost',42,r,lambda:None)
         self.assertEqual(r['evaluations'],280); self.assertEqual(r['forks'],0); self.assertEqual(r['stop_reason'],'evaluation_budget'); self.assertEqual(vx.peak,1)

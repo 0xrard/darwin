@@ -1,11 +1,17 @@
-"""DARWIN 0.6: budgeted scheduler comparison on real Virtax VMs."""
+"""DARWIN 0.9.1: budgeted scheduler ablations on real Virtax VMs."""
 import argparse, json, random, re, statistics, time, uuid
 from pathlib import Path
 from multi_lab import MultiVX, verify_advance
 from state_lab import timed
 from virtax_run import IMAGE, ROOT
 
-MODES=('fixed','diversity','cost')
+LEGACY_MODES=('fixed','diversity','cost')
+MODES=(*LEGACY_MODES,'continue-only','scheduled-skip')
+
+def comparison_modes(mode):
+    if mode=='compare': return list(LEGACY_MODES)
+    if mode=='ablation': return list(MODES)
+    return [mode]
 class AdaptiveVX(MultiVX):
     def fresh(self, seed, size):
         name=self.prefix+'-'+uuid.uuid4().hex[:8]
@@ -17,6 +23,9 @@ def duplicate(a,b):
     return [w['digest'] for w in a['workers']]==[w['digest'] for w in b['workers']]
 
 def plan(mode, history, forks, limit, threshold, overhead_ratio):
+    if mode=='continue-only': return 'continue','baseline: never fork'
+    if mode=='scheduled-skip' and (len(history)+1)%4==0:
+        return 'continue','baseline: skip every fourth round'
     if forks+2>limit: return 'continue','fork budget insufficient'
     if mode!='cost' or not history: return 'fork','scheduled exploration'
     last=history[-1]
@@ -84,14 +93,14 @@ def run(vx,a,mode,seed,report,save):
     report.update(champion=parent,final=base,best_cost=base['best_cost'],evaluations=evaluated,forks=forks,seconds=time.monotonic()-start,duplicate_rounds=sum(r['duplicate_worker_state'] is True for r in history),fork_rounds=sum(r['action']=='fork' for r in history),continue_rounds=sum(r['action']=='continue' for r in history),completed_rounds=len(history),stop_reason=report.get('stop_reason','generation_limit'))
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--network',required=True); p.add_argument('--mode',choices=(*MODES,'compare'),default='compare'); p.add_argument('--seeds',nargs='+',type=int,default=[42]); p.add_argument('--size',type=int,default=45); p.add_argument('--warmup',type=int,default=300); p.add_argument('--steps',type=int,default=300); p.add_argument('--generations',type=int,default=5); p.add_argument('--max-forks',type=int,default=12); p.add_argument('--max-evaluations',type=int,default=10000); p.add_argument('--max-seconds',type=float,default=0,help='soft per-run limit checked between rounds; zero disables'); p.add_argument('--gain-threshold',type=float,default=.02); p.add_argument('--overhead-ratio',type=float,default=.5); p.add_argument('--output',default='adaptive-lab-reports'); p.add_argument('--cancel-file',help=argparse.SUPPRESS); p.add_argument('--confirm',action='store_true'); a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--network',required=True); p.add_argument('--mode',choices=(*MODES,'compare','ablation'),default='compare'); p.add_argument('--seeds',nargs='+',type=int,default=[42]); p.add_argument('--size',type=int,default=45); p.add_argument('--warmup',type=int,default=300); p.add_argument('--steps',type=int,default=300); p.add_argument('--generations',type=int,default=5); p.add_argument('--max-forks',type=int,default=12); p.add_argument('--max-evaluations',type=int,default=10000); p.add_argument('--max-seconds',type=float,default=0,help='soft per-run limit checked between rounds; zero disables'); p.add_argument('--gain-threshold',type=float,default=.02); p.add_argument('--overhead-ratio',type=float,default=.5); p.add_argument('--output',default='adaptive-lab-reports'); p.add_argument('--cancel-file',help=argparse.SUPPRESS); p.add_argument('--confirm',action='store_true'); a=p.parse_args()
     if not a.confirm or not re.fullmatch(r'net_[a-zA-Z0-9]+',a.network) or not(1<=len(a.seeds)<=5 and len(set(a.seeds))==len(a.seeds) and all(0<=s<1000000 for s in a.seeds) and 4<=a.size<=150 and 1<=a.steps<=3000 and 1<=a.warmup<=3000 and 1<=a.generations<=10 and 0<=a.max_forks<=20 and 2*a.warmup+4*a.steps<=a.max_evaluations<=150000 and 0<=a.max_seconds<=3600 and 0<=a.gain_threshold<=1 and 0<=a.overhead_ratio<=1): p.error('invalid parameters or missing --confirm')
     folder=Path(a.output)/('run-'+uuid.uuid4().hex[:10]); folder.mkdir(parents=True)
-    report=dict(version='0.6',environment='Virtax on Boxd nested environment; not bare-metal',settings=vars(a),runs=[],pairs=[],status='started')
+    report=dict(version='0.9.1',environment='Virtax host; topology not automatically detected',settings=vars(a),design={'scheduled_skip_every':4,'schedule_origin':'retrospective control matched to historical five-round skip pattern','comparison_modes':comparison_modes(a.mode)},runs=[],pairs=[],status='started')
     def save():
         path=folder/'report.json'; tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(report,indent=2,allow_nan=False)); tmp.replace(path)
     for seed in a.seeds:
-        modes=list(MODES) if a.mode=='compare' else [a.mode]; random.Random(seed+640).shuffle(modes); rows=[]
+        modes=comparison_modes(a.mode); random.Random(seed+640).shuffle(modes); rows=[]
         for mode in modes:
             if a.cancel_file and Path(a.cancel_file).exists(): report['status']='cancelled'; save(); return
             vx=AdaptiveVX(a.network,folder/f'{seed}-{mode}'/'resources',timeout=240); row=dict(mode=mode,seed=seed,history=[],status='failed'); report['runs'].append(row); save()
