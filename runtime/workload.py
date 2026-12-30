@@ -18,7 +18,13 @@ def advance(state, genome, steps, seed):
     route=state['route'][:]; cost=state['cost']; best=state['best'][:]; best_cost=state['best_cost']
     for i in range(steps):
         a,b=sorted(rng.sample(range(len(route)),2))
-        candidate=route[:a]+route[a:b+1][::-1]+route[b+1:]
+        operator=genome.get('operator','reverse')
+        if operator=='reverse': candidate=route[:a]+route[a:b+1][::-1]+route[b+1:]
+        elif operator=='swap':
+            candidate=route[:]; candidate[a],candidate[b]=candidate[b],candidate[a]
+        elif operator=='relocate':
+            candidate=route[:]; candidate.insert(b,candidate.pop(a))
+        else: raise ValueError('unknown TSP operator')
         c=length(candidate,points)
         temp=max(.001,genome['temperature'] * genome['cooling']**i)
         if c<=cost or rng.random()<math.exp(-(c-cost)/temp): route,cost=candidate,c

@@ -37,7 +37,9 @@ class Rastrigin(AnnealingGenome):
         rng=random.Random(seed); x=state['x'][:]; cost=state['cost']; best=state['best'][:]; best_cost=state['best_cost']
         for i in range(steps):
             t=max(.001,genome['temperature']*genome['cooling']**i)
-            y=x[:]; j=rng.randrange(len(y)); y[j]=max(-5.12,min(5.12,y[j]+rng.gauss(0,min(2.,max(.02,math.sqrt(t)*.25)))))
+            sigma=min(2.,max(.02,math.sqrt(t)*.25))
+            if genome.get('multiscale',False): sigma=min(2.,sigma*rng.choice((.25,1.,1.,4.)))
+            y=x[:]; j=rng.randrange(len(y)); y[j]=max(-5.12,min(5.12,y[j]+rng.gauss(0,sigma)))
             c=self.objective(y)
             if c<=cost or rng.random()<math.exp(-(c-cost)/t): x,cost=y,c
             if cost<best_cost: best,best_cost=x[:],cost

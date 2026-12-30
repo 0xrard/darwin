@@ -89,6 +89,10 @@ flowchart LR
 
 The public website is replay-only: it cannot provision VMs. Reviewers can launch new experiments on their own Virtax infrastructure using the self-hosted runtime, without access to the author's server or credentials.
 
+## Experimental local optimizer
+
+`runtime/darwin.py benchmark` now executes eight arms by default, including bounded/multiscale search with matched adaptive and no-inheritance controls. Use `--suite legacy` for the original four arms, or `--suite refined` for the new ones. The legacy `adaptive` mode is intentionally unchanged; the new `refined-adaptive` mode is experimental. See [local entrypoint benchmark and reproduction notes](research/LOCAL-ENTRYPOINT.md) for mixed holdout results and limitations. These runs use application checkpoints, not Virtax.
+
 ## Quick start
 
 ### A. Explore the replay (no Virtax required)
@@ -151,7 +155,7 @@ python3 -m unittest discover -s tests -v
 python3 darwinctl.py workloads
 ```
 
-If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 44 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
+If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 47 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
 
 Set your own network ID in this shell:
 
@@ -342,7 +346,7 @@ python3 darwinctl.py run \
 
 Use the same store as earlier if applicable (pass `--store /path/to/platform-jobs` before `run`). This is real paid infrastructure work: four policies, eight rounds, 10,200 evaluations per policy, 40,800 total if all complete. Check capacity, costs, completed rounds, equal evaluation counts, inheritance, isolation and cleanup. If budget permits, repeat with seed 202 without adjusting policy parameters. If parameters change after inspecting a seed, it is no longer a holdout.
 
-The new policy passed local process and synthetic orchestration tests; real Virtax performance is unverified. The older local TSP/Rastrigin optimizer is unchanged. No performance superiority or general workload support is claimed.
+The new policy passed local process and synthetic orchestration tests; real Virtax performance is unverified. At v0.9.2 the older local TSP/Rastrigin optimizer was unchanged; the subsequent experimental local entrypoint update is documented above. No performance superiority or general workload support is claimed.
 
 ## Repository structure
 
