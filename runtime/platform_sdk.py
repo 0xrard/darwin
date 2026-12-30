@@ -31,7 +31,7 @@ class Experiment:
         if not isinstance(self.network,str) or not re.fullmatch(r'net_[a-zA-Z0-9]+',self.network): raise ValueError('invalid network ID')
         if self.workload not in WORKLOADS: raise ValueError('unknown workload')
         if self.workload=='queue-recovery':
-            if self.mode!='queue-compare': raise ValueError('queue-recovery requires queue-compare')
+            if self.mode not in ('queue-compare','queue-reuse-compare'): raise ValueError('queue-recovery requires queue comparison mode')
         elif self.mode not in ('fixed','diversity','cost','continue-only','scheduled-skip','adaptive-continue','continue-first','compare','ablation','refinement'): raise ValueError('unknown workload or mode')
         if not isinstance(self.seeds,(tuple,list)) or not 1<=len(self.seeds)<=5 or any(type(x)!=int or not 0<=x<1000000 for x in self.seeds) or len(set(self.seeds))!=len(self.seeds): raise ValueError('invalid seeds')
         object.__setattr__(self,'seeds',tuple(self.seeds))
@@ -42,10 +42,11 @@ class Experiment:
         for name,hi in [('max_seconds',3600),('gain_threshold',1),('overhead_ratio',1)]:
             v=getattr(self,name)
             if type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=hi: raise ValueError('invalid '+name)
+        if self.workload=='queue-recovery' and self.mode=='queue-reuse-compare' and self.max_evaluations<7*self.warmup+9*self.steps: raise ValueError('reused comparison requires total per-seed tick budget')
         if self.workload=='queue-recovery' and (self.generations!=1 or self.steps<3 or self.max_forks<3 or self.max_evaluations<3*(self.warmup+self.steps) or self.max_seconds!=0): raise ValueError('queue requires one generation, three forks, sufficient tick budget, and no soft time limit')
     def command(self, output, cancel_file):
         if self.workload=='queue-recovery':
-            return ['--network',self.network,'--seeds',*map(str,self.seeds),'--warmup',str(self.warmup),'--steps',str(self.steps),'--output',str(output),'--cancel-file',str(cancel_file),'--confirm']
+            return ['--network',self.network,'--seeds',*map(str,self.seeds),'--warmup',str(self.warmup),'--steps',str(self.steps),'--output',str(output),'--cancel-file',str(cancel_file),'--confirm',*(['--include-reused'] if self.mode=='queue-reuse-compare' else [])]
         a=['--network',self.network,'--mode',self.mode,'--seeds',*map(str,self.seeds)]
         for k in ('size','warmup','steps','generations','max_forks','max_evaluations','max_seconds','gain_threshold','overhead_ratio'):
             a.extend(['--'+k.replace('_','-'),str(getattr(self,k))])
