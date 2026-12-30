@@ -12,10 +12,10 @@ Status: local validation passed; real Virtax queue validation pending. This cand
 
 ## Evidence and limits
 
-Real Virtax TSP holdout results, 8 generations and 10,200 objective evaluations per policy:
+Real Virtax TSP holdout results (45 cities, 300 warmup / 300 step batches, 8 generations, and 10,200 objective evaluations per policy):
 
 | Policy | Seed 101 fitness | Seed 101 seconds | Seed 101 forks | Seed 202 fitness | Seed 202 seconds | Seed 202 forks |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Continue-only | 576.46 | 3.927 | 0 | 651.83 | 3.588 | 0 |
 | Cost-aware | 621.51 | 21.516 | 12 | 628.49 | 24.225 | 14 |
 | Adaptive-continue | 596.92 | 3.846 | 0 | 700.53 | 3.962 | 0 |

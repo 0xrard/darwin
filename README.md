@@ -91,7 +91,7 @@ The public website is replay-only: it cannot provision VMs. Reviewers can launch
 
 ## Experimental local optimizer
 
-`runtime/darwin.py benchmark` now executes eight arms by default, including bounded/multiscale search with matched adaptive and no-inheritance controls. Use `--suite legacy` for the original four arms, or `--suite refined` for the new ones. The legacy `adaptive` mode is intentionally unchanged; the new `refined-adaptive` mode is experimental. See [local entrypoint benchmark and reproduction notes](research/LOCAL-ENTRYPOINT.md) for mixed holdout results and limitations. These runs use application checkpoints, not Virtax.
+`runtime/darwin.py benchmark` now executes eight arms by default, including bounded/multiscale search with matched adaptive and no-inheritance controls, reporting both mean and median fitness with explicit comparison directions. Use `--suite legacy` for the original four arms, or `--suite refined` for the new ones. The legacy `adaptive` mode is intentionally unchanged; `refined-adaptive` and `refined-inherit` perform comparably on Rastrigin (neither is consistently best across mean/median and splits; the main gain comes from the bounded multiscale proposal plus application inheritance). See [local entrypoint benchmark and reproduction notes](research/LOCAL-ENTRYPOINT.md) for explicit problem sizes (`size=45` TSP, `dim=20` and historical `dim=12` Rastrigin), 20-seed real-subprocess holdout verification, and limitations. These runs use application checkpoints, not Virtax.
 
 ## Quick start
 
@@ -257,9 +257,9 @@ The full configuration schema is in [platform_sdk.py](runtime/platform_sdk.py); 
 
 ### Adaptive scheduler comparison
 
-Nine completed policy/seed runs on Boxd nested virtualization; each used 6,600 counted objective evaluations. Fitness is route length (lower is better). Runtime includes setup and in-run retirement, but excludes final cleanup.
+Nine completed policy/seed runs on Boxd nested virtualization (45 cities, 5 rounds, 300 warmup / 300 step batches; each used 6,600 counted objective evaluations). Fitness is route length (lower is better). Runtime includes setup and in-run retirement, but excludes final cleanup.
 
-| Seed | Fixed fitness | Diversity fitness | Cost-aware fitness | Fixed time | Cost-aware time |
+| Seed (45 cities, 5 rounds) | Fixed fitness | Diversity fitness | Cost-aware fitness | Fixed time | Cost-aware time |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 42 | 574.86 | 575.90 | 587.76 | 18.31 s | 15.47 s |
 | 7 | 623.39 | 623.39 | 585.51 | 18.38 s | 15.37 s |
@@ -315,9 +315,9 @@ Start with one seed, then repeat with `--seeds 7 123` if budget permits. A compl
 
 ### v0.9.2 — Continue-first refinement
 
-The real Virtax v0.9.1 ablation (seed 42, five rounds, 6,600 counted evaluations per policy) challenged the previous scheduler:
+The real Virtax v0.9.1 ablation (45 cities, seed 42, five rounds, 300 warmup / 300 step batches, 6,600 counted evaluations per policy) challenged the previous scheduler:
 
-| Policy | Final route cost (lower is better) | Reported runtime | Forks |
+| Policy (45 cities, seed 42, 5 rounds) | Final route cost (lower is better) | Reported runtime | Forks |
 | --- | ---: | ---: | ---: |
 | Continue-only | 541.32 | 3.77 s | 0 |
 | Fixed | 574.86 | 17.93 s | 10 |

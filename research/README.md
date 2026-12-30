@@ -19,7 +19,7 @@ Shard benchmark can resume with the same settings and --resume after interruptio
 
 Three seeds 1901–1903, two shards, 4,000/20,000 documents per shard, two repeats (12 paired cases). Each shard has 256 warmup queries and 400 queries per scenario. FIFO, LRU and no-cache have identical query results, but different cache state. Four arms: replay, full portable application checkpoint, shared immutable index plus mutable-state checkpoint, and cooperative Linux worker fork. Each arm starts two workers; fork may temporarily have four worker/child processes. All 12 cases passed result equivalence. State signatures include a precomputed digest of the immutable tuple of frozensets, and mutable cache, pending queries, RNG, counters and ledger. This avoids repeatedly hashing the large immutable index; earlier partial protocol is excluded. No in-flight network transaction or whole-VM IPC capture is tested. Shared checkpoint resets its state rather than providing process isolation. CPU includes waited child CPU; RSS is peak individual process RSS, not sum/PSS or VM RAM. Checkpoint bytes count serialized payloads only; zero for fork does not mean zero memory or storage cost.
 
-| Method | Median wall s (4k) | Median wall s (20k) | Median CPU s (20k) |
+| Method (3 seeds 1901–1903, 2 shards, 2 repeats) | Median wall s (4k docs/shard) | Median wall s (20k docs/shard) | Median CPU s (20k docs/shard) |
 |---|---:|---:|---:|
 | Replay | 1.601873 | 2.111365 | 4.471016 |
 | Portable checkpoint | 1.488121 | 1.674531 | 3.589484 |
@@ -30,17 +30,17 @@ Result: fork saves warmup relative to replay, but optimized shared checkpoint is
 
 ## Rastrigin
 
-20 dimensions, population 4, 8 generations, 150 evaluations per candidate per generation (4,800 + 4 initial evaluations). Same legacy evolution loop and seed/configuration per arm. In-memory provider removes process/JSON overhead to isolate search quality, not timing. Multiscale proposal chooses a Gaussian scale from 0.25, 1, 1, 4 without extra objective calls. Frozen before development seeds 2301–2312 and holdout 3301–3320. No claim of comparison against state-of-the-art optimizers; this is a legacy baseline comparison.
+20 dimensions, population 4, 8 generations, 150 evaluations per candidate per generation (4,800 + 4 initial evaluations). Same legacy evolution loop and seed/configuration per arm. In-memory provider removes process/JSON overhead to isolate search quality, not timing. Multiscale proposal chooses a Gaussian scale from 0.25, 1, 1, 4 without extra objective calls. Frozen before development seeds 2301–2312 and holdout 3301–3320. No claim of comparison against state-of-the-art optimizers; this is a legacy baseline comparison. Values below are `mean / median` fitness (lower is better; medians computed from [evidence/research/rastrigin-fitness.csv](../evidence/research/rastrigin-fitness.csv)).
 
-| Mode | Development mean | Holdout mean |
+| Mode (`dim=20`, pop=4, gen=8, steps=150) | Development `mean / median` (seeds 2301–2312) | Holdout `mean / median` (seeds 3301–3320) |
 |---|---:|---:|
-| Random | 95.445893 | 113.107544 |
-| Inherit | 92.426239 | 92.650666 |
-| Adaptive | 93.233907 | 87.081552 |
-| Multiscale-inherit | 46.960134 | 42.326867 |
-| Multiscale-adaptive | 41.978268 | 44.461237 |
+| Random | 95.445893 / 91.330126 | 113.107544 / 111.094192 |
+| Inherit | 92.426239 / 79.519201 | 92.650666 / 89.029055 |
+| Adaptive | 93.233907 / 82.158458 | 87.081552 / 80.655410 |
+| Multiscale-inherit | 46.960134 / 42.607086 | 42.326867 / 35.830158 |
+| Multiscale-adaptive | 41.978268 / 40.373930 | 44.461237 / 39.222294 |
 
-Multiscale-inherit versus inherit wins 18/20 holdout seeds, mean paired relative improvement 49.03%. Multiscale-adaptive versus adaptive wins 17/20, mean paired relative improvement 43.85%. Adaptive multiscale loses against fixed multiscale inherit on holdout mean, wins 4, ties 8, loses 8; bootstrap interval for absolute gain crosses zero. The proposal improvement is not evidence of machine branching: all arms are application state models, and there is no multiscale independent/no-inheritance arm in this experiment. That control and additional independent seeds are still needed.
+Multiscale-inherit versus inherit wins 18/20 holdout seeds, mean paired relative improvement 49.03%. Multiscale-adaptive versus adaptive wins 17/20, mean paired relative improvement 43.85%. Between the two multiscale arms, multiscale-adaptive has lower development mean and median (41.98 / 40.37 vs 46.96 / 42.61), while multiscale-inherit has lower holdout mean and median (42.33 / 35.83 vs 44.46 / 39.22; adaptive wins 4, ties 8, loses 8, with bootstrap interval for absolute gain crossing zero) — so neither arm is consistently superior across splits. The proposal improvement is not evidence of machine branching: all arms are application state models, and there is no multiscale independent/no-inheritance arm in this experiment. See [LOCAL-ENTRYPOINT.md](LOCAL-ENTRYPOINT.md) for the follow-up CLI experiment adding matched no-inheritance controls, `dim=12` reproduction, and 20-seed subprocess verification.
 
 ## Verification and review gates
 
