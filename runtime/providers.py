@@ -32,7 +32,12 @@ class LocalProvider:
         m=Candidate(uuid.uuid4().hex); self._write(m.id,get_workload(self.workload).initialize(problem_seed,n,seed)); return m
     def advance(self,machine,genome,steps,seed):
         request=dict(workload=self.workload,state=self.read(machine),genome=genome,steps=steps,seed=seed)
-        result=subprocess.run([sys.executable,"-S",str(self.worker)],input=json.dumps(request),text=True,capture_output=True,check=True,timeout=120)
+        try:
+            result=subprocess.run([sys.executable,"-S",str(self.worker)],input=json.dumps(request),text=True,capture_output=True,check=True,timeout=120)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f'local worker failed (exit {exc.returncode}): {(exc.stderr or "")[-1200:]}') from exc
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError('local worker exceeded 120-second timeout') from exc
         state=json.loads(result.stdout); self._write(machine.id,state); return state
     def snapshot(self,machine):
         point='point-'+uuid.uuid4().hex; self._write(point,self.read(machine)); return point

@@ -1,9 +1,9 @@
 """Loopback-only JSON and SSE API. Token required for every request."""
-import hmac, json, secrets, time, threading, socket, re
+import hmac, json, secrets, time, threading, socket, re, os, tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
-from platform_runtime import Store, ROOT, read
-from platform_sdk import Experiment, WORKLOADS
+from platform_runtime import Store, ROOT, read, StoreDataError
+from platform_sdk import Experiment, WORKLOADS, PLATFORM_VERSION
 
 PROJECT_ROOT=ROOT.parent
 EVIDENCE={'evidence-'+p.parent.name+'/'+p.name:p for p in PROJECT_ROOT.glob('evidence/v*/*.json')}
@@ -35,7 +35,7 @@ def handler(store,token,network):
             if not self.authorized(): return self.reply(401,{'error':'authorization required'})
             try:
                 if self.command=='GET':
-                    if path=='/api/health': return self.reply(200,{'version':'0.8','platform':'0.7','provider':'Virtax','api':'ready','virtax_connectivity':'not checked'})
+                    if path=='/api/health': return self.reply(200,{'version':PLATFORM_VERSION,'platform':PLATFORM_VERSION,'provider':'Virtax','api':'ready','virtax_connectivity':'not checked'})
                     if path=='/api/workloads': return self.reply(200,WORKLOADS)
                     if path=='/api/jobs': return self.reply(200,store.list())
                     if path=='/api/evidence': return self.reply(200,list(sorted(EVIDENCE)))
@@ -65,6 +65,7 @@ def handler(store,token,network):
                         return self.reply(202,{'id':store.start(Experiment(**data))})
                     if len(parts)==4 and parts[:2]==['api','jobs'] and parts[3]=='cancel': return self.reply(202,store.cancel(parts[2]))
                 return self.reply(404,{'error':'unknown route'})
+            except StoreDataError: return self.reply(500,{'error':'persistent state requires operator review'})
             except KeyError: return self.reply(404,{'error':'not found'})
             except (ValueError,TypeError,OverflowError) as e: return self.reply(400,{'error':str(e)})
             except RuntimeError as e: return self.reply(409,{'error':str(e)})
@@ -87,14 +88,27 @@ def handler(store,token,network):
                     self.wfile.flush()
                     if snapshot['job']['status'] not in ('queued','running'): break
                     time.sleep(1)
-            except (BrokenPipeError,ConnectionResetError,socket.timeout): pass
+            except (BrokenPipeError,ConnectionResetError,socket.timeout,StoreDataError): pass
         do_GET=route; do_POST=route
     return H
 
 def serve(store,network,port,token=None):
-    if token is None: token=secrets.token_urlsafe(32)
+    generated=token is None
+    if generated: token=secrets.token_urlsafe(32)
     if len(token)<32 or any(c.isspace() for c in token) or not token.isascii(): raise ValueError('DARWIN_API_TOKEN must be at least 32 ASCII non-whitespace characters')
-    server=ThreadingHTTPServer(('127.0.0.1',port),handler(store,token,network)); print('DARWIN API: http://127.0.0.1:'+str(server.server_port),flush=True); print('Bearer token (keep private): '+token,flush=True)
-    try: server.serve_forever()
+    server=ThreadingHTTPServer(('127.0.0.1',port),handler(store,token,network))
+    token_path=None
+    try:
+        if generated:
+            fd,token_path=tempfile.mkstemp(prefix='api-token-',suffix='.txt',dir=store.root)
+            with os.fdopen(fd,'w') as f: f.write(token+'\n')
+        print('DARWIN API: http://127.0.0.1:'+str(server.server_port),flush=True)
+        if generated: print('Read bearer token privately from: '+token_path,flush=True)
+        else: print('Bearer token supplied via DARWIN_API_TOKEN (not printed)',flush=True)
+        server.serve_forever()
     except KeyboardInterrupt: pass
-    finally: server.server_close()
+    finally:
+        server.server_close()
+        if token_path is not None:
+            try: os.unlink(token_path)
+            except FileNotFoundError: pass

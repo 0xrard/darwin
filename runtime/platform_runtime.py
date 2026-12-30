@@ -2,19 +2,24 @@
 import fcntl, json, os, re, subprocess, sys, time, uuid
 from pathlib import Path
 from platform_sdk import Experiment, WORKLOADS
+from durable_io import write
 ROOT=Path(__file__).resolve().parent
+
+class StoreDataError(RuntimeError):
+    """Unreadable or inconsistent persistent state; fail closed."""
+
 
 def read(path, default=None):
     try: return json.loads(path.read_text())
     except FileNotFoundError: return default
+    except (ValueError, OSError) as exc: raise StoreDataError('unreadable persistent data: '+path.name) from exc
 
-def write(path,obj):
-    tmp=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
-    try:
-        with os.fdopen(os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w') as f:
-            json.dump(obj,f,indent=2,allow_nan=False)
-        tmp.replace(path)
-    finally: tmp.unlink(missing_ok=True)
+
+def metadata(p):
+    m=read(p/'job.json')
+    if not isinstance(m,dict) or m.get('id')!=p.name or m.get('status') not in ('queued','running','completed','failed','cancelled','interrupted','cleanup_required'):
+        raise StoreDataError('missing or invalid job metadata: '+p.name)
+    return m
 
 class Store:
     def __init__(self,root): self.root=Path(root).resolve(); self.root.mkdir(parents=True,exist_ok=True,mode=0o700)
@@ -42,31 +47,48 @@ class Store:
         finally: lock.close() # worker inherits locked open-file description
     def report(self,j):
         p=self.folder(j); paths=list((p/'engine').glob('run-*/report.json'))
-        return read(paths[0]) if len(paths)==1 else None
+        if not paths: return None
+        if len(paths)!=1: raise StoreDataError('multiple reports for job: '+j)
+        report=read(paths[0])
+        if not isinstance(report,dict) or not isinstance(report.get('runs'),list):
+            raise StoreDataError('invalid report for job: '+j)
+        return report
     def status(self,j):
-        p=self.folder(j); m=read(p/'job.json'); report=self.report(j)
+        p=self.folder(j); m=metadata(p); report=self.report(j)
         if m['status'] in ('queued','running'):
             # Lock ownership rather than stale PID decides whether runner survived.
             with open(self.root/'active.lock','a+') as lock:
                 try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
                 except BlockingIOError: pass
                 else:
-                    m=read(p/'job.json')
+                    m=metadata(p)
                     if m['status'] in ('queued','running'): m['status']='interrupted'; write(p/'job.json',m)
         m['cancel_requested']=(p/'cancel').exists(); m['report_available']=report is not None
         m['progress']=[dict(mode=r['mode'],seed=r['seed'],status=r['status'],rounds=sum(g.get('status')=='completed' for g in r['history']),latest=next((g for g in reversed(r['history']) if g.get('status')=='completed'),None)) for r in (report or {}).get('runs',[])]
         return m
-    def list(self): return [self.status(p.name) for p in sorted(self.root.glob('job-*'),reverse=True) if (p/'job.json').is_file()]
+    def list(self):
+        rows=[]
+        for p in sorted(self.root.glob('job-*'),reverse=True):
+            if not re.fullmatch(r'job-[0-9a-f]{12}',p.name): continue
+            if p.is_symlink() or not p.is_dir(): raise StoreDataError('invalid job directory: '+p.name)
+            rows.append(self.status(p.name))
+        return rows
     def cancel(self,j):
         p=self.folder(j); m=self.status(j)
         if m['status'] not in ('queued','running'): raise RuntimeError('job is not active')
         (p/'cancel').touch(); return self.status(j)
     def resources(self,j):
-        p=self.folder(j); return [read(x) for x in sorted((p/'engine').glob('run-*/*/resources/resources.json'))]
+        p=self.folder(j); rows=[]
+        for x in sorted((p/'engine').glob('run-*/*/resources/resources.json')):
+            row=read(x)
+            if not isinstance(row,dict) or not isinstance(row.get('resources'),dict) or 'pending' not in row:
+                raise StoreDataError('invalid resource journal')
+            rows.append(row)
+        return rows
 
 def worker(p,lock_fd):
     # Keep lock fd open throughout worker lifetime and inherited by engine child.
-    m=read(p/'job.json'); cfg=Experiment(**m['config']); m.update(status='running',started=time.time()); write(p/'job.json',m)
+    m=metadata(p); cfg=Experiment(**m['config']); m.update(status='running',started=time.time()); write(p/'job.json',m)
     try:
         if (p/'cancel').exists(): m['status']='cancelled'; return
         cmd=[sys.executable,'-u',str(ROOT/WORKLOADS[cfg.workload]['engine']),*cfg.command(p/'engine',p/'cancel')]

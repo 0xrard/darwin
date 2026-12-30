@@ -155,7 +155,7 @@ python3 -m unittest discover -s tests -v
 python3 darwinctl.py workloads
 ```
 
-If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 47 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
+If you already cloned in section A, simply enter that checkout's `runtime/` directory. The suite contains 53 tests, including guest-process, orchestration and local HTTP/SSE checks; the tests do not provision real Virtax machines.
 
 Set your own network ID in this shell:
 
@@ -199,7 +199,7 @@ Use the same runtime directory, network and job store:
 python3 darwinctl.py serve --network "$DARWIN_NETWORK" --port 8787
 ```
 
-The server prints a freshly generated bearer token unless you have already set `DARWIN_API_TOKEN`. Keep this token private. Starting the API alone does not create VMs.
+The server generates a fresh bearer token in a private `0600` file under the trusted job store and prints only its path, unless `DARWIN_API_TOKEN` was supplied (in that case no token file is created). Read the token privately on the host and enter it in the browser; never paste it into shared logs or commit it. The generated file is removed on normal shutdown; a forced termination may leave a stale file. Starting the API alone does not create VMs.
 
 If the browser runs on the DARWIN host, open **http://127.0.0.1:8787**. If the host is remote, open a **second terminal on your own computer** and forward its loopback port over SSH:
 
@@ -433,6 +433,10 @@ Optional DOM checks require Playwright and Chromium; see [web/browser_check.py](
 
 To deploy the public replay to Vercel, import this repository with framework preset **Other**, root directory `./`, no build or install command, and output directory `public`. No credentials or environment variables are needed. The included [vercel.json](vercel.json) disables outbound connections from the public demo using Content Security Policy. Do not deploy the private API as a Vercel function.
 
+## Reliability review
+
+See [the follow-up security audit](docs/reviews/security-audit-followup.md) for durable journal writes, fail-closed metadata handling, local crash/timeout tests and remaining limitations. Runtime requires Python standard library only; browser tooling is optional. Keep the job store private and the guest network trusted. No automatic deletion by resource-name prefix is supported.
+
 ## Troubleshooting
 
 | Symptom | What to check |
@@ -443,7 +447,7 @@ To deploy the public replay to Vercel, import this repository with framework pre
 | Insufficient memory or storage | Inspect cluster capacity and existing machines, disks and Points |
 | Another experiment active | Check job history; wait for completion or request cooperative cancellation |
 | Cleanup required / interrupted | Inspect the job's journals, reconcile only run-owned resources and any pending creation before retrying |
-| API returns 401 | Use the DARWIN API token printed by the current server, not the Virtax operator key |
+| API returns 401 | Use the DARWIN API token from the current server's private token file or configured environment, not the Virtax operator key |
 | Browser cannot connect | Check the server process, loopback port and SSH tunnel |
 | Public site cannot start a job | Expected: Vercel is replay-only. Use your self-hosted UI |
 

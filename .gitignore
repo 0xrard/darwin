@@ -10,3 +10,4 @@ state-lab-reports/
 multi-lab-reports/
 adaptive-lab-reports/
 .vercel/
+api-token-*.txt

@@ -3,6 +3,8 @@ from dataclasses import dataclass, asdict
 from typing import Protocol
 import math, re
 
+PLATFORM_VERSION = "0.9.3-rc1"
+
 WORKLOADS = {'multi-tsp': {'title':'Multi-process route optimization','workers':2,'processes':3,'engine':'adaptive_lab.py','provider':'Virtax','memory_mib_per_vm':1024,'max_active_vms':3,'operators':['reverse','swap','relocate']}, 'queue-recovery': {'title':'Queue recovery counterfactual (experimental)','engine':'queue_virtax.py','provider':'Virtax','memory_mib_per_vm':1024,'max_active_vms':2,'policies':['fifo','deadline','shortest']}}
 
 class GuestContract(Protocol):

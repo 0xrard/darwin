@@ -3,6 +3,7 @@ import argparse, concurrent.futures, ipaddress, json, os, random, re, subprocess
 from pathlib import Path
 from urllib.request import Request, build_opener, ProxyHandler
 from workloads import get_workload
+from durable_io import write
 
 ROOT=Path(__file__).resolve().parent
 IMAGE='docker.io/library/python:3.12-slim'
@@ -27,13 +28,12 @@ def guest_source():
 
 class VX:
     def __init__(self,network,folder,timeout=180):
-        self.network=network; self.folder=Path(folder); self.folder.mkdir(parents=True,exist_ok=True)
+        self.network=network; self.folder=Path(folder); self.folder.mkdir(parents=True,exist_ok=True,mode=0o700)
         self.prefix='darwin04-'+uuid.uuid4().hex[:10]; self.timeout=timeout
         self.resources={'machines':{},'disks':{},'points':{}}; self.events=[]; self.pending=None
         self.remove={}; self.save()
     def save(self):
-        p=self.folder/'resources.json'; t=p.with_suffix('.tmp')
-        t.write_text(json.dumps(dict(prefix=self.prefix,resources=self.resources,pending=self.pending,events=self.events),indent=2)); t.replace(p)
+        write(self.folder/'resources.json',dict(prefix=self.prefix,resources=self.resources,pending=self.pending,events=self.events))
     def cmd(self,*args):
         t=time.monotonic()
         try:
